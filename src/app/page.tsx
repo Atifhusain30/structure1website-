@@ -107,15 +107,14 @@ export default function HomePage() {
       </Section>
 
       <Section>
-        <SectionHeader title="What homeowners say" />
-        <div className="mt-10">
-          <Testimonials />
-        </div>
+        <SectionHeader title="What customers say" text="Selected reviews from Structure1 Builds’ Google profile." />
+        <div className="mt-8"><Testimonials /></div>
+        <a href={company.googleReviewsUrl} className="mt-5 inline-flex min-h-11 items-center font-medium underline underline-offset-4">Read reviews on Google</a>
       </Section>
 
       <Section tone="offwhite">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <SectionHeader className="lg:col-span-7" title="Where we build" text="Based in Dallas, building across the metroplex. Pick your city for local projects, permit notes, and reviews." />
+          <SectionHeader className="lg:col-span-7" title="Where we build" text="Based in Dallas, building across the metroplex. Explore city guides for project examples and local permit notes." />
           <div className="lg:col-span-5 lg:text-right">
             <Button href="/service-areas" variant="link">
               All service areas

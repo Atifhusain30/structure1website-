@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import Link from 'next/link';
 import { Volume2, VolumeX } from 'lucide-react';
 import type { Reel } from '@/content/reels';
@@ -13,10 +14,21 @@ function ReelTile({ reel, reduced }: { reel: Reel; reduced: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(false);
+  const [near, setNear] = useState(false);
 
   useEffect(() => {
     const v = ref.current;
-    if (!v || reduced) return;
+    if (!v || near) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setNear(true);
+    }, { rootMargin: '300px 0px' });
+    observer.observe(v);
+    return () => observer.disconnect();
+  }, [near]);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || reduced || !near) return;
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting && e.intersectionRatio >= 0.6) v.play().then(() => setPlaying(true)).catch(() => {});
@@ -29,11 +41,13 @@ function ReelTile({ reel, reduced }: { reel: Reel; reduced: boolean }) {
     );
     io.observe(v);
     return () => io.disconnect();
-  }, [reduced]);
+  }, [near, reduced]);
 
   const toggle = () => {
     const v = ref.current;
     if (!v) return;
+    // Commit the source before play() while still inside the activation gesture.
+    if (!near) flushSync(() => setNear(true));
     if (reduced && v.paused) {
       v.play().then(() => setPlaying(true)).catch(() => {});
       return;
@@ -44,9 +58,10 @@ function ReelTile({ reel, reduced }: { reel: Reel; reduced: boolean }) {
   return (
     <figure className="w-[62vw] shrink-0 snap-start sm:w-[38vw] lg:w-[23rem]">
       <div className="relative aspect-[9/16] overflow-hidden bg-charcoal">
-        <video ref={ref} src={reel.src} poster={reel.poster} muted={muted} loop playsInline preload="metadata" className="h-full w-full object-cover" aria-label={`${reel.title}, ${reel.location}`} />
+        <video ref={ref} src={near ? reel.src : undefined} poster={near ? reel.poster : undefined} muted={muted} loop playsInline preload="none" className="h-full w-full object-cover" aria-label={`${reel.title}, ${reel.location}`} />
         <button
           type="button"
+          onFocus={() => setNear(true)}
           onClick={toggle}
           aria-label={reduced && !playing ? 'Play clip' : muted ? 'Turn sound on' : 'Turn sound off'}
           className="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black"

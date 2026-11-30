@@ -295,15 +295,75 @@ test('AVIF and JFIF photos are accepted; SVG is refused', async () => {
 });
 
 test('ad params on a non-form landing page survive client-side navigation to the form', async () => {
-  const { ctx, page, posts } = await open('/services/patio-covers?utm_source=google&utm_medium=cpc&gclid=Gc1');
-  await page.locator('main a[href="/estimate"]').first().click();
-  await page.waitForURL('**/estimate');
-  await fillValid(page);
+  const { ctx, page, posts } = await open('/services/patio-covers?utm_source=google&utm_medium=cpc&gclid=Gc1', { viewport: { width: 390, height: 844 } });
+  const button = page.locator('section[data-dark-hero]').getByRole('link', { name: 'Get a Free Patio Cover Estimate' });
+  assert.equal(await button.count(), 1);
+  const box = await button.boundingBox();
+  assert.ok(box && box.y + box.height <= 844);
+  await button.click();
+  await page.waitForURL('**/estimate?offer=patio-cover');
+  await form(page).getByText('Patio cover', { exact: true }).waitFor({ timeout: 6000 });
+  assert.equal(await form(page).locator('[name="service"]').inputValue(), 'Patio Covers');
+  await fillValid(page, { pickService: false });
   await form(page).locator('button[type="submit"]').click();
   await page.getByText('Request received').waitFor();
   const f = posts[0].fields;
   assert.deepEqual([f.utm_source, f.utm_medium, f.gclid, f.landing_page, f.form_page], ['google', 'cpc', 'Gc1', '/services/patio-covers', '/estimate']);
   await ctx.close();
+});
+
+test('homepage features only the two approved reviews and links to Google', async () => {
+  const { ctx, page } = await open('/');
+  const reviews = page.getByRole('heading', { name: 'What customers say' }).locator('xpath=ancestor::section[1]');
+  assert.match(await reviews.getByRole('link', { name: 'Read reviews on Google' }).getAttribute('href', { timeout: 2000 }), /^https:\/\/www\.google\.com\/maps\//);
+  assert.deepEqual(await reviews.locator('figcaption').allTextContents(), ['Adrian Benitez', 'Yusuf Nazeer']);
+  assert.equal(await reviews.getByRole('img', { name: '5 out of 5 stars' }).count(), 2);
+  assert.doesNotMatch(await reviews.innerText(), /aribah|southernsauceboss|sarah & michael johnson/i);
+  await ctx.close();
+});
+
+test('homepage reel assets are deferred until the visitor approaches the reels', async () => {
+  const { ctx, page } = await open('/', { viewport: { width: 390, height: 844 } });
+  const reel = page.locator('figure video').first();
+  assert.equal(await reel.getAttribute('poster'), null);
+  assert.equal(await reel.getAttribute('src'), null);
+  await reel.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => !!document.querySelector('figure video')?.getAttribute('poster'));
+  assert.ok(await reel.getAttribute('src'));
+  await ctx.close();
+});
+
+test('reduced-motion reel controls stay keyboard-accessible before the observer runs', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  await ctx.route('**/*', (r) => new URL(r.request().url()).host === BASE_HOST ? r.continue() : r.abort());
+  await ctx.addInitScript(() => {
+    window.IntersectionObserver = class extends IntersectionObserver {
+      observe(target) { if (target.tagName !== 'VIDEO') super.observe(target); }
+    };
+    HTMLMediaElement.prototype.play = function () {
+      this.dataset.played = this.getAttribute('src') || 'missing source';
+      return Promise.resolve();
+    };
+  });
+  try {
+    const page = await ctx.newPage();
+    await page.goto(BASE, { waitUntil: 'networkidle' });
+    const controls = page.getByRole('button', { name: 'Play clip' });
+    assert.equal(await controls.count(), 3);
+    for (const control of await controls.all()) assert.ok(await control.isEnabled());
+    const tile = page.locator('figure').filter({ has: page.locator('video') }).first();
+    const first = tile.getByRole('button');
+    const video = tile.locator('video');
+    assert.equal(await video.getAttribute('src'), null);
+    await tile.getByRole('link').first().focus();
+    await page.keyboard.press('Shift+Tab');
+    assert.ok(await first.evaluate((button) => document.activeElement === button));
+    await page.keyboard.press('Enter');
+    await video.locator('xpath=self::*[@data-played]').waitFor({ state: 'attached' });
+    assert.match(await video.getAttribute('data-played'), /^\/videos\//);
+  } finally {
+    await ctx.close();
+  }
 });
 
 test('a plain visit falls back to the generic website source', async () => {

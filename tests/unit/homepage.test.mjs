@@ -66,7 +66,7 @@ test('home page order: hero, then project proof before services; the long Recent
   assert.doesNotMatch(src, /<ProjectGrid/);
   assert.doesNotMatch(src, /title="Recent work"/);
   assert.match(src, /<ProjectFeature/, 'the big feature stays');
-  assert.match(src, /<Testimonials/, 'testimonials stay where they were');
+  assert.match(src, /href=\{company\.googleReviewsUrl\}/, 'customer proof links to the original listing');
 });
 
 test('hero copy uses the approved hierarchy and keeps both actions', () => {

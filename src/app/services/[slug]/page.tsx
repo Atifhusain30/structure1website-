@@ -45,7 +45,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
   };
   return (
     <>
-      <PageHero crumbs={[{ label: 'Services', href: '/services' }, { label: s.name }]} eyebrow="Services" title={`${s.name} in Dallas–Fort Worth`} lead={s.lead} photo={s.hero} />
+      <PageHero crumbs={[{ label: 'Services', href: '/services' }, { label: s.name }]} eyebrow="Services" title={`${s.name} in Dallas–Fort Worth`} lead={s.lead} photo={s.hero} action={s.slug === 'patio-covers' ? { href: '/estimate?offer=patio-cover', label: 'Get a Free Patio Cover Estimate' } : undefined} />
       <Section className="pb-0 md:pb-0">
         <div className="grid grid-cols-3 gap-3 md:gap-6">
           {s.gallery.map((id) => (
