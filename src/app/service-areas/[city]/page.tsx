@@ -5,13 +5,13 @@ import PageHero from '@/components/layout/PageHero';
 import Section from '@/components/layout/Section';
 import SectionHeader from '@/components/sections/SectionHeader';
 import ProjectGrid from '@/components/sections/ProjectGrid';
-import Testimonials from '@/components/sections/Testimonials';
+
 import FAQ from '@/components/sections/FAQ';
 import RelatedGuides from '@/components/sections/RelatedGuides';
 import CTASection from '@/components/sections/CTASection';
 import Button from '@/components/ui/Button';
 import JsonLd from '@/components/seo/JsonLd';
-import { cities, getCity, services, projectsForCity, featuredProjects, testimonialsForCity, cityFaqs, company, photos } from '@/content';
+import { cities, getCity, services, projectsForCity, featuredProjects, cityFaqs, company, photos } from '@/content';
 
 export function generateStaticParams() {
   return cities.map((c) => ({ city: c.slug }));
@@ -33,7 +33,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
   if (!c) notFound();
   const local = projectsForCity(c.slug);
   const nearby = local.length === 0 ? featuredProjects(3) : [];
-  const reviews = testimonialsForCity(c.slug);
+
   const faqs = cityFaqs(c);
   const schema = {
     '@context': 'https://schema.org',
@@ -112,14 +112,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
           </div>
         </div>
       </Section>
-      {reviews.length > 0 && (
-        <Section tone="offwhite">
-          <SectionHeader eyebrow="Reviews" title={`What ${c.name} homeowners say`} />
-          <div className="mt-12">
-            <Testimonials items={reviews} />
-          </div>
-        </Section>
-      )}
+
       <Section>
         <div className="max-w-3xl">
           <FAQ items={faqs} heading={`${c.name} questions, answered`} />

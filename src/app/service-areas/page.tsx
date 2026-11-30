@@ -4,6 +4,12 @@ import Section from '@/components/layout/Section';
 import SectionHeader from '@/components/sections/SectionHeader';
 import ServiceAreaGrid from '@/components/sections/ServiceAreaGrid';
 import CTASection from '@/components/sections/CTASection';
+import RelatedProjects from '@/components/sections/RelatedProjects';
+import { getProject } from '@/content/projects';
+
+const regionalProjects = ['gable-home-extension-watauga', 'free-standing-modern-patio-cover', 'stamped-concrete-patio']
+  .map(getProject)
+  .filter((project): project is NonNullable<typeof project> => !!project);
 
 export const metadata: Metadata = {
   title: 'Service Areas | Patio Covers & Concrete Across Dallas-Fort Worth',
@@ -19,13 +25,16 @@ export default function ServiceAreasPage() {
         crumbs={[{ label: 'Service Areas' }]}
         eyebrow="Service areas"
         title="Serving Dallas–Fort Worth"
-        lead="Based in Dallas and building across the metroplex. Pick your city for local projects, permit notes, and reviews."
+        lead="Based in Dallas and building across the metroplex. Find your city, compare completed projects, and see where to start with permits."
         photo="pergola-fort-worth"
       />
       <Section>
         <ServiceAreaGrid />
       </Section>
       <Section tone="offwhite">
+        <RelatedProjects heading="Completed work around DFW" projects={regionalProjects} />
+      </Section>
+      <Section>
         <SectionHeader
           eyebrow="Permits"
           title="Permits handled in every city"

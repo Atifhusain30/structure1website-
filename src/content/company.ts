@@ -12,5 +12,5 @@ export const company = {
     instagram: 'https://www.instagram.com/structure1builds/',
   },
   url: 'https://structure1builds.com',
-  googleReviewsUrl: null as string | null,
+  googleReviewsUrl: 'https://www.google.com/maps/place?q=place_id:ChIJRdZO1eKD6kER_iPnyJF5SY0',
 };

@@ -50,7 +50,7 @@ export default function ServiceAreaGrid({ variant = 'map' }: { variant?: 'map' |
         <p className="mt-4 text-lead text-gray-700">
           150+ projects across Dallas, Tarrant, Collin, and Denton counties and the towns around them. If your home is within about 50 miles of Dallas, we build there.
         </p>
-        <p className="mt-8 text-small text-gray-500">City guides with local projects, permit notes, and reviews:</p>
+        <p className="mt-8 text-small text-gray-500">City guides with project examples and local permit notes:</p>
         <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2">
           {cities.map((c) => (
             <li key={c.slug}>
@@ -60,6 +60,7 @@ export default function ServiceAreaGrid({ variant = 'map' }: { variant?: 'map' |
             </li>
           ))}
         </ul>
+        <p className="mt-5 text-small text-gray-700">Also serving {otherTowns.join(', ')}. If your city isn’t listed, tell us where you’re planning to build.</p>
       </div>
     </div>
   );
