@@ -122,7 +122,7 @@ test('mobile hero leads with an estimate CTA that keyboard users can follow to t
   const box = await cta.boundingBox();
   assert.ok(box && box.y + box.height <= 844, 'estimate CTA is on the first screen');
   const work = hero.getByRole('link', { name: 'See the work' });
-  assert.equal(await work.getAttribute('href'), '/projects', 'gallery stays as the secondary action');
+  assert.equal(await work.getAttribute('href'), '#work', 'gallery stays as the secondary action');
   const order = await hero.evaluate((h) => {
     const links = [...h.querySelectorAll('a')].map((a) => a.textContent.trim());
     return [links.findIndex((t) => /free estimate/i.test(t)), links.indexOf('See the work')];

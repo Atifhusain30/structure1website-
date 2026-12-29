@@ -15,6 +15,8 @@ type KV = { getItem(k: string): string | null; setItem(k: string, v: string): vo
  * prices or package terms live here. Add a new key only once the owner has approved the offer.
  */
 export const OFFERS = {
+  landscaping: { label: 'Landscaping', service: 'Landscaping' },
+  fencing: { label: 'Fencing', service: 'Fencing' },
   'patio-cover': { label: 'Patio cover', service: 'Patio Covers' },
   'patio-kitchen': { label: 'Patio cover + outdoor kitchen', service: 'Outdoor Living' },
 } as const;

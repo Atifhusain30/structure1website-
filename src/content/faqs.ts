@@ -1,6 +1,10 @@
 import type { City, Faq } from './types';
 
 export const faqs: Faq[] = [
+  { id: 'yard-rain', question: 'What if water collects near my patio?', answer: 'Send a photo during or just after rain and note how long the puddle lasts. The source of the runoff matters before you choose a surface or add a bed.' },
+  { id: 'yard-estimate', question: 'What should I include in a landscaping estimate request?', answer: 'Include your city, approximate yard dimensions and a wide photo from the back door. Point out any trees, irrigation heads or existing paths you want to keep.' },
+  { id: 'fence-cost', question: 'What affects the cost of a fence?', answer: 'Total length, height, material, removal and the number of gates all affect the estimate. A rough length for each side is enough to start the conversation.' },
+  { id: 'fence-hoa', question: 'Do I need approval for a fence in DFW?', answer: 'Requirements vary by city and neighborhood. Check with your city and HOA before choosing a height, material or location. Bring any written guidelines to the site visit.' },
   // Patio covers (existing copy)
   { id: 'pc-cost', question: 'How much does a patio cover cost in Dallas-Fort Worth in 2026?', answer: 'In the DFW market, most patio covers run $8,000 to $25,000+. A basic 12x12 lean-to (shed-style) cover starts around $8,000-$12,000, a mid-size gable cover with a shingled roof matched to your home typically lands between $14,000 and $20,000, and large custom designs with tongue-and-groove ceilings, lighting, and fans can exceed $25,000. Every Structure1 estimate is free, itemized, and includes permits and engineering.' },
   { id: 'pc-gable-vs-leanto', question: "What's the difference between a gable and a lean-to patio cover?", answer: "A lean-to (shed-style) cover attaches to your home with a single sloped roof — it's the most cost-effective option and works well under existing eaves. A gable cover has a peaked, A-frame roofline that adds height, airflow, and a more custom architectural look, and it's the better choice for taller ceilings or larger patios. Gable covers typically cost 20-35% more than a comparable lean-to." },

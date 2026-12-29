@@ -110,6 +110,7 @@ export const serviceFamily: Record<ServiceSlug, ServiceSlug[]> = {
   'driveways-walkways': ['driveways-walkways'],
   'outdoor-living': ['outdoor-living'],
   remodeling: ['remodeling'],
+  landscaping: ['landscaping'], fencing: ['fencing'],
 };
 export const inServiceFamily = (p: Project, slug: ServiceSlug) => serviceFamily[slug].includes(p.service);
 
@@ -118,6 +119,7 @@ export const projectsForService = (slug: ServiceSlug, limit = 6) => {
   const siblings: Record<ServiceSlug, ServiceSlug[]> = {
     'patio-covers': ['outdoor-living'], concrete: ['stamped-concrete', 'driveways-walkways', 'outdoor-living'],
     'stamped-concrete': ['concrete', 'outdoor-living'], 'driveways-walkways': ['concrete', 'stamped-concrete', 'outdoor-living'], 'outdoor-living': ['patio-covers', 'stamped-concrete'], remodeling: ['patio-covers'],
+    landscaping: [], fencing: [],
   };
   const extra = projects.filter((p) => siblings[slug].includes(p.service) && !direct.includes(p));
   return [...direct, ...extra].slice(0, limit);

@@ -2,7 +2,7 @@ import type { PhotoId } from './images';
 
 export type ServiceSlug =
   | 'patio-covers' | 'concrete' | 'stamped-concrete'
-  | 'driveways-walkways' | 'outdoor-living' | 'remodeling';
+  | 'driveways-walkways' | 'outdoor-living' | 'remodeling' | 'landscaping' | 'fencing';
 export type CitySlug =
   | 'dallas' | 'fort-worth' | 'plano' | 'frisco' | 'mckinney'
   | 'arlington' | 'allen' | 'carrollton' | 'flower-mound' | 'prosper';
@@ -18,6 +18,7 @@ export type Service = {
   seo: { title: string; description: string };
   hero: PhotoId;
   gallery: PhotoId[];
+  ideas?: PhotoId[];
   lead: string;
   overview: string[];
   options: Array<{ name: string; blurb: string; range?: string }>;

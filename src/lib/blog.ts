@@ -126,6 +126,7 @@ const TOPIC_FALLBACK: Record<string, string[]> = {
   concrete: ['concrete', 'planning'],
   'outdoor-living': ['outdoor-living', 'patio-covers', 'planning'],
   remodeling: ['remodeling', 'planning', 'patio-covers'],
+  landscaping: ['landscaping'], fencing: ['fencing'],
 };
 
 export function getPostsByTopic(topic: string, limit = 3): BlogPost[] {

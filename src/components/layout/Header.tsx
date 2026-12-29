@@ -45,7 +45,20 @@ export default function Header() {
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     if (!open) return;
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const close = () => setOpen(false);
+    desktop.addEventListener('change', close);
+    burger.current?.focus();
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') {
+        const items = [burger.current, ...Array.from(document.querySelectorAll<HTMLElement>('#mobile-menu a, #mobile-menu button'))]
+          .filter((el): el is HTMLElement => !!el && el.tabIndex >= 0 && !!el.getClientRects().length);
+        if (items.length) {
+          e.preventDefault();
+          const index = items.findIndex((el) => el === document.activeElement);
+          items[(index + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+        }
+      }
       if (e.key === 'Escape') {
         setOpen(false);
         burger.current?.focus();
@@ -53,6 +66,7 @@ export default function Header() {
     };
     document.addEventListener('keydown', onKey);
     return () => {
+      desktop.removeEventListener('change', close);
       document.body.style.overflow = '';
       document.removeEventListener('keydown', onKey);
     };
@@ -107,7 +121,7 @@ export default function Header() {
               Services <ChevronDown className={cn('h-4 w-4 transition-transform duration-150', menu && 'rotate-180')} aria-hidden />
             </button>
             <div className={cn('absolute left-0 top-full pt-3 transition-opacity duration-150', menu ? 'opacity-100' : 'pointer-events-none opacity-0')}>
-              <ul id="services-menu" className="w-[22rem] border border-gray-200 bg-white p-2 text-black">
+              <ul id="services-menu" hidden={!menu} className="max-h-[75vh] w-[22rem] overflow-y-auto border border-gray-200 bg-white p-2 text-black">
                 {services.map((s) => (
                   <li key={s.slug}>
                     <Link href={`/services/${s.slug}`} tabIndex={menu ? 0 : -1} className="block px-4 py-3 hover:bg-offwhite">
@@ -158,7 +172,7 @@ export default function Header() {
           <button type="button" onClick={() => setMobileServices((v) => !v)} aria-expanded={mobileServices} className="flex w-full items-center justify-between py-3 text-lg font-medium" tabIndex={open ? 0 : -1}>
             Services <ChevronDown className={cn('h-5 w-5 transition-transform duration-150', mobileServices && 'rotate-180')} aria-hidden />
           </button>
-          <ul className={cn('overflow-hidden transition-[max-height] duration-250', mobileServices ? 'max-h-[40rem]' : 'max-h-0')}>
+          <ul aria-hidden={!mobileServices} className={cn('overflow-hidden transition-[max-height] duration-250', mobileServices ? 'max-h-[40rem]' : 'max-h-0')}>
             {services.map((s) => (
               <li key={s.slug}>
                 <Link href={`/services/${s.slug}`} className="block py-2.5 pl-4 text-base text-gray-700" tabIndex={open && mobileServices ? 0 : -1}>

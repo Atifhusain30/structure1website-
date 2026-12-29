@@ -4,7 +4,9 @@ import HomeProof from '@/components/home/HomeProof';
 import Section from '@/components/layout/Section';
 import SectionHeader from '@/components/sections/SectionHeader';
 import TrustBar from '@/components/sections/TrustBar';
-import ServiceMosaic from '@/components/sections/ServiceMosaic';
+import EstimateForm from '@/components/forms/EstimateForm';
+import Eyebrow from '@/components/ui/Eyebrow';
+import Link from 'next/link';
 import ReelStrip from '@/components/sections/ReelStrip';
 import JobSiteBackdrop from '@/components/sections/JobSiteBackdrop';
 import ProjectFeature from '@/components/sections/ProjectFeature';
@@ -14,13 +16,13 @@ import ServiceAreaGrid from '@/components/sections/ServiceAreaGrid';
 import CTASection from '@/components/sections/CTASection';
 import Photo from '@/components/ui/Photo';
 import Button from '@/components/ui/Button';
-import { homeMosaicTiles } from '@/content/services';
+import { services } from '@/content/services';
 import { reels } from '@/content/reels';
 import { why } from '@/content/trust';
 import { company } from '@/content/company';
 import { HOME_FEATURE, homeProofProjects } from '@/content/home';
 
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+export const metadata: Metadata = { title: { absolute: 'Structure1 Builds | DFW Home Additions, Patios & Concrete' }, description: 'Explore Dallas–Fort Worth residential construction projects, from patio covers and concrete driveways to outdoor kitchens. Plan landscaping, fencing or a home addition.', alternates: { canonical: '/' } };
 
 export default function HomePage() {
   return (
@@ -33,22 +35,73 @@ export default function HomePage() {
 
       <HomeProof projects={homeProofProjects()} />
 
-      <Section id="services" className="pt-10 md:pt-14">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <SectionHeader className="lg:col-span-7" title="What we build" text="Patio covers to concrete, one in-house crew. Drawings, engineering, permits, and a 2-year workmanship warranty are part of every project." />
-          <div className="lg:col-span-5 lg:text-right">
-            <Button href="/services" variant="link">
-              All services
-            </Button>
+      <Section id="services" tone="offwhite">
+        <SectionHeader eyebrow="AI design concepts" title="Ideas for your yard" text="Explore landscaping and fencing illustrations, separate from our completed work." />
+        <div className="mt-7 grid gap-7 md:grid-cols-2">
+          {services.filter(s => s.ideas).map(s => (
+            <Link key={s.slug} href={`/services/${s.slug}#ideas`} className="group block">
+              <Photo id={s.hero} ratio="16/9" sizes="(max-width:768px) 100vw, 50vw" hover />
+              <h3 className="mt-4 font-display text-h3 group-hover:underline">{s.name} · {s.ideas?.length} ideas ↗</h3>
+            </Link>
+          ))}
+        </div>
+        <Button href="/services" variant="link" className="mt-6">All construction services</Button>
+      </Section>
+
+      <Section className="mx-auto max-w-3xl">
+          <div id="hero-estimate" tabIndex={-1} className="scroll-mt-20 bg-white p-6 focus:outline-none text-black shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] lg:p-7">
+            <Eyebrow>Free estimate</Eyebrow>
+            <h2 className="mt-2 font-display text-h3">Tell us about the project</h2>
+            <p className="mt-2 text-small text-gray-700">
+              We reply within one business day, then walk the site with you before quoting. Prefer to talk?{' '}
+              <Button href={`tel:${company.phoneRaw}`} variant="link">
+                {company.phone}
+              </Button>
+            </p>
+            <div className="mt-5">
+              <EstimateForm compact cta="Request my estimate" />
+              <details className="mt-6 border-t border-gray-300 pt-3">
+                <summary className="cursor-pointer py-3 font-medium underline underline-offset-4">Explore Financing</summary>
+                <p className="mb-4 text-gray-700">
+                  You can request a free estimate without applying for credit. Structure1 is a vendor with Lyon Financial.
+                  If you choose to apply, enter your financial details on Lyon’s website. Approval and terms depend on the lender.
+                </p>
+                <a
+                  className="inline-flex min-h-12 items-center justify-center bg-black px-5 py-3 font-medium text-white hover:underline"
+                  href={'https://www.lyonfinancial.net/apply/?utm_source=dealer&utm_medium=referral&lid=11-23807'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="application-note"
+                >
+                  Apply with Lyon Financial ↗
+                </a>
+                <p id="application-note" className="mt-2 text-small text-gray-700">Opens a credit application in a new tab.</p>
+              </details>
+            </div>
           </div>
+      </Section>
+
+      <Section id="outdoor-kitchens" tone="offwhite">
+        <SectionHeader eyebrow="Completed project · Dallas–Fort Worth" title="Outdoor kitchens" text="See how we fit a grill, sink and refrigerator into one stone island under a cedar patio cover." />
+        <Link href="/projects/backyard-concrete-patio-kitchen-turf" className="mt-6 grid gap-3 sm:grid-cols-3" aria-label="See the complete backyard renovation">
+          <Photo id="reno-kitchen-pergola-turf" ratio="3/4" sizes="(max-width: 639px) 100vw, 33vw" />
+          <Photo id="reno-pergola-kitchen-corner" ratio="3/4" sizes="(max-width: 639px) 100vw, 33vw" />
+          <Photo id="reno-kitchen-roof-underside" ratio="3/4" sizes="(max-width: 639px) 100vw, 33vw" />
+        </Link>
+        <Button href="/projects/backyard-concrete-patio-kitchen-turf" variant="link" className="mt-6">View the full project</Button>
+      </Section>
+
+      <Section id="kitchen-ideas">
+        <SectionHeader eyebrow="AI design concepts" title="Outdoor kitchen ideas" text="Compare a compact grill island with an L-shaped counter that seats guests. These illustrations are for planning, not photos of completed work." />
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          <Photo id="concept-kitchen-island" ratio="16/9" sizes="(max-width: 767px) 100vw, 50vw" />
+          <Photo id="concept-kitchen-corner" ratio="16/9" sizes="(max-width: 767px) 100vw, 50vw" />
         </div>
-        <div className="mt-8">
-          <ServiceMosaic tiles={homeMosaicTiles} />
-        </div>
+        <Button href="/estimate?offer=patio-kitchen" className="mt-6">Request a free estimate</Button>
       </Section>
 
       {reels.length > 0 && (
-        <Section className="relative overflow-hidden pt-0 md:pt-0 md:pb-48">
+        <Section className="relative overflow-hidden md:pb-48">
           <JobSiteBackdrop />
           <div className="relative grid gap-6 lg:grid-cols-12 lg:items-end">
             <SectionHeader className="lg:col-span-7" title="From the job site" text="Short clips our crew shoots while the work is going in." />

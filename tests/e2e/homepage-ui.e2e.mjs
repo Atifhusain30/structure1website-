@@ -195,7 +195,7 @@ for (const [width, height, key] of [
     assert.equal(info.alt, photos[HERO_PHOTO.id].alt);
     assert.equal(info.loading, 'eager');
     assert.equal(info.priority, 'high');
-    assert.equal(info.sizes, '100vw');
+    assert.equal(info.sizes, '(min-width:1024px) 55vw, 100vw');
     assert.equal(info.fit, 'cover');
     assert.equal(info.position, HERO_PHOTO.position[key]);
     await close();
@@ -205,11 +205,11 @@ for (const [width, height, key] of [
 test('hero copy: label, headline and supporting line, with both actions kept', async () => {
   const { page, close } = await open('/');
   const hero = page.locator('section[data-dark-hero]');
-  assert.match(await hero.innerText(), /Patio covers & outdoor living · Dallas–Fort Worth/);
-  assert.equal((await hero.locator('h1').innerText()).trim(), 'Make more room for life outside.');
-  assert.match(await hero.innerText(), /Custom patio covers and outdoor kitchens planned around your home and how you want to use the space\./);
-  assert.equal(await hero.getByRole('link', { name: 'See the work' }).getAttribute('href'), '/projects');
-  assert.ok(await hero.locator('form[data-estimate-form]').isVisible(), 'desktop lead form stays in the hero');
+  assert.match(await hero.innerText(), /Residential construction · Dallas–Fort Worth/i);
+  assert.equal((await hero.locator('h1').innerText()).trim(), 'Home additions & outdoor living.');
+  assert.match(await hero.innerText(), /Explore patio covers, concrete work and backyard renovations/);
+  assert.equal(await hero.getByRole('link', { name: 'See the work' }).getAttribute('href'), '#work');
+  assert.ok(await page.locator('#hero-estimate form[data-estimate-form]').isVisible(), 'desktop estimate link has a separate form destination');
   await close();
 });
 

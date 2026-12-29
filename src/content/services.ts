@@ -163,7 +163,7 @@ export const services: Service[] = [
       description: 'Complete outdoor living projects in Dallas-Fort Worth: patio cover, stamped concrete patio, lighting, and fans built by one crew on one timeline. Free estimates.',
     },
     hero: 'freestanding-cover-wide',
-    gallery: ['freestanding-cover-underside', 'paver-path-sideyard', 'reno-pergola-kitchen-corner'],
+    gallery: ['reno-kitchen-pergola-turf', 'reno-pergola-kitchen-corner', 'reno-kitchen-roof-underside', 'freestanding-cover-underside', 'paver-path-sideyard'],
     lead: 'The whole backyard room, designed together: structure, slab, ceiling, lighting, and fans from one crew on one permit and one timeline.',
     overview: [
       'Most of our best projects are not a single item. They are a covered structure, a new stamped concrete patio underneath it, a finished ceiling, recessed lighting, and ceiling fans, planned as one outdoor room instead of pieced together over years.',
@@ -187,7 +187,7 @@ export const services: Service[] = [
       'Ceiling, lighting, and fan finish work; final walk-through.',
     ],
     faqIds: ['ol-scope', 'ol-phases', 'pc-with-concrete', 'pc-timeline'],
-    relatedServices: ['patio-covers', 'stamped-concrete', 'concrete'],
+    relatedServices: ['patio-covers', 'stamped-concrete', 'concrete', 'landscaping', 'fencing'],
     topic: 'outdoor-living',
     ownerReview: true,
   },
@@ -228,19 +228,77 @@ export const services: Service[] = [
     topic: 'remodeling',
     ownerReview: true,
   },
+  {
+    slug: 'landscaping', ownerReview: true, name: 'Landscaping', navLabel: 'Landscaping',
+    navBlurb: 'Backyards, planting areas and side paths',
+    seo: {
+      title: 'Residential Landscaping in Dallas–Fort Worth | Structure1 Builds',
+      description: 'Plan your DFW landscaping project around shade, drainage and everyday use. Request an estimate for your backyard, side yard or patio borders.',
+    },
+    hero: 'concept-limestone-bed', ideas: ['concept-limestone-bed', 'concept-landscape-05', 'concept-garden-path', 'concept-landscape-01', 'concept-landscape-03', 'concept-landscape-02', 'concept-landscape-04'], gallery: [],
+    lead: 'From a muddy side yard to an empty strip beside the patio, tell us which part of your yard you want to change.',
+    overview: [
+      'Start with the route you take every day. If the walk from the gate to the back door cuts across a worn patch of lawn, that route is a good place for a path. Leave enough room for the mower and a clear turn at the gate.',
+      'In North Texas, a bed beside a west-facing wall can get several hours of afternoon sun while the space under a patio cover stays shaded. A photo of each area in the afternoon helps us discuss what belongs where.',
+    ],
+    options: [
+      { name: 'Patio borders', blurb: 'Allow space for chairs to pull back before deciding where a planting bed starts.' },
+      { name: 'Side paths', blurb: 'Compare stepping stones in gravel with a continuous walkway for wheeled bins.' },
+      { name: 'Planting areas', blurb: 'Identify plants you want to keep and how much time you have for watering and pruning.' },
+      { name: 'Open lawn', blurb: 'Mark out the space you need for play or pets before widening beds.' },
+    ],
+    reasons: [
+      { title: 'Less mud indoors', blurb: 'A defined path can keep foot traffic off wet soil after rain.' },
+      { title: 'Easier upkeep', blurb: 'A simple bed edge leaves room to mow without tight turns around individual plants.' },
+    ],
+    construction: ['Walk the yard and flag what stays.', 'Check low spots, downspouts and access before laying out paths and beds.', 'Agree on materials, preparation and cleanup in the estimate before work begins.'],
+    faqIds: ['yard-rain', 'yard-estimate'], relatedServices: ['driveways-walkways', 'outdoor-living', 'fencing'], topic: 'landscaping',
+  },
+  {
+    slug: 'fencing', ownerReview: true, name: 'Fencing', navLabel: 'Fencing',
+    navBlurb: 'Privacy, fence lines and gate access',
+    seo: {
+      title: 'Residential Fencing in Dallas–Fort Worth | Structure1 Builds',
+      description: 'Request a DFW fencing estimate. Compare privacy needs, gate openings and fence layouts, and find out what to measure before a site visit.',
+    },
+    hero: 'concept-cedar-fence', ideas: ['concept-cedar-fence', 'concept-fence-03', 'concept-fence-01', 'concept-fence-04', 'concept-cedar-gate', 'concept-fence-02', 'concept-fence-05'], gallery: [],
+    lead: 'Show us where you need more privacy, which stretch of fence needs attention and what has to fit through the gate.',
+    overview: [
+      'For a backyard privacy fence, start at the spot where you sit. A neighboring patio on higher ground can change the sightline. A photo from your chair tells us more than a close-up of the boards alone.',
+      'For a side gate, measure the widest item you move through it, including handles and wheels. Note which way the gate should swing and whether it could hit a step, a sloping path or an air conditioner.',
+    ],
+    options: [
+      { name: 'Privacy fencing', blurb: 'Compare a solid screen with a more open layout where you want to keep a view.' },
+      { name: 'Shared fence lines', blurb: 'Identify the stretch you share with a neighbor and any agreement about access.' },
+      { name: 'Gate placement', blurb: 'Choose an opening that lines up with your walkway and leaves room for the latch.' },
+      { name: 'Existing fencing', blurb: 'Mark the sections you want to keep and tell us whether removal should be part of the quote.' },
+    ],
+    reasons: [
+      { title: 'Privacy where you sit', blurb: 'The right stretch of screening can shelter a dining area while keeping the rest of the yard open.' },
+      { title: 'Room to move', blurb: 'Planning gate clearance now can save you from lifting a panel for future yard work.' },
+    ],
+    construction: ['Review the proposed line against your survey and any city or HOA restrictions.', 'Confirm utility locations, post positions and gate clearance before digging.', 'Check the fence line, gate swing and latch at the final walkthrough.'],
+    faqIds: ['fence-cost', 'fence-hoa'], relatedServices: ['landscaping', 'driveways-walkways', 'outdoor-living'], topic: 'fencing',
+  },
 ];
 
 export const getService = (slug: string): Service | undefined => services.find((s) => s.slug === slug);
 export const serviceSlugs = services.map((s) => s.slug) as ServiceSlug[];
 
-/** Mosaic layout: these two tiles span two columns so each desktop row is 2+1 / 1+1+1 / 2+1. */
-/** Six services on a 3-column grid: three wide tiles make the rows 2+1 / 1+2 / 2+1 with no gap. */
-const WIDE_TILES: ServiceSlug[] = ['patio-covers', 'driveways-walkways', 'outdoor-living'];
+/** Four wide tiles keep the eight services in four full rows. */
+const WIDE_TILES: ServiceSlug[] = ['patio-covers', 'driveways-walkways', 'outdoor-living', 'landscaping'];
 export const serviceTile = (s: Service): MosaicTile => ({ key: s.slug, href: `/services/${s.slug}`, photo: s.hero, name: s.name, blurb: s.navBlurb, wide: WIDE_TILES.includes(s.slug) });
 /** The /services mosaic: one tile per service. */
 export const mosaicTiles: MosaicTile[] = services.map(serviceTile);
 const gableTile: MosaicTile = { key: 'gable-home-extensions', href: '/projects/gable-home-extension-watauga', photo: 'gable-watauga-wide', name: 'Gable Home Extensions', blurb: 'Gable roofs engineered and designed in-house', wide: true };
 const paversTile: MosaicTile = { key: 'pavers-pathways', href: '/projects/free-standing-patio-cover-pavers-walkway', photo: 'paver-path-gate', name: 'Pavers & Pathways', blurb: 'Stepping-stone paths and paver walks in rock or turf' };
-/** Home page swaps two service tiles for project-led ones that link to their project pages (Stamped Concrete -> Gable Home Extensions, Driveways & Walkways -> Pavers & Pathways; both services stay on /services), leaves Remodeling off the home page (owner request, Oct 2026; it stays on /services), and orders the five so the rows fill: 2+1 / 1+1+1. */
+/** Home page swaps two service tiles for project-led ones that link to their project pages (Stamped Concrete -> Gable Home Extensions, Driveways & Walkways -> Pavers & Pathways; both services stay on /services), leaves Remodeling off the home page (owner request, Oct 2026; it stays on /services), and orders the tiles to fill three rows. */
 const bySlug = (slug: ServiceSlug) => serviceTile(services.find((s) => s.slug === slug)!);
-export const homeMosaicTiles: MosaicTile[] = [{ ...bySlug('patio-covers'), photo: 'gable-dfw' }, { ...bySlug('concrete'), photo: 'concrete-patio-modern', wide: false }, paversTile, { ...gableTile, wide: false }, { ...bySlug('outdoor-living'), photo: 'reno-kitchen-tile', wide: false }];
+export const homeMosaicTiles: MosaicTile[] = [{ ...bySlug('patio-covers'), photo: 'gable-dfw' }, { ...bySlug('concrete'), photo: 'concrete-patio-modern', wide: false }, paversTile, { ...gableTile, wide: false }, { ...bySlug('outdoor-living'), photo: 'reno-kitchen-tile', wide: false }, bySlug('landscaping'), bySlug('fencing')];
+
+export const divisions: { label: string; slugs: ServiceSlug[] }[] = [
+  { label: 'Patios & outdoor living', slugs: ['patio-covers', 'outdoor-living'] },
+  { label: 'Concrete & hardscaping', slugs: ['concrete', 'stamped-concrete', 'driveways-walkways'] },
+  { label: 'Landscaping & fencing', slugs: ['landscaping', 'fencing'] },
+  { label: 'Remodeling & new builds', slugs: ['remodeling'] },
+];

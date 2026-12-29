@@ -5,6 +5,23 @@ export type Focal = 'center' | 'top' | 'bottom' | `${number}%`;
 export type Photo = { src: string; alt: string; focal?: Focal };
 
 export const photos = {
+  'concept-kitchen-island': { src: '/images/concepts/kitchen-island.webp', alt: 'AI design concept: compact limestone grill island on an open concrete patio' },
+  'concept-kitchen-corner': { src: '/images/concepts/kitchen-corner.webp', alt: 'AI design concept: L-shaped brick outdoor kitchen with a stainless grill and counter seating' },
+  'concept-landscape-03': { src: '/images/concepts/landscape-03.webp', alt: 'AI design concept: River rock and sedges along a narrow brick side yard.' },
+  'concept-landscape-04': { src: '/images/concepts/landscape-04.webp', alt: 'AI design concept: Sage and daisies along the front walk of a brick ranch.' },
+  'concept-landscape-05': { src: '/images/concepts/landscape-05.webp', alt: 'AI design concept: A flowering redbud and shaded planting beds in a small backyard.' },
+  'concept-fence-03': { src: '/images/concepts/fence-03.webp', alt: 'AI design concept: Double cedar driveway gate with black hardware.' },
+  'concept-fence-04': { src: '/images/concepts/fence-04.webp', alt: 'AI design concept: Black metal picket fence along a gently sloping lawn.' },
+  'concept-fence-05': { src: '/images/concepts/fence-05.webp', alt: 'AI design concept: Close view of the wood grain and fasteners on a cedar fence cap.' },
+  'concept-landscape-01': { src: '/images/concepts/landscape-01.webp', alt: 'AI design concept: Shaded fern bed with low stone edging under a mature oak.' },
+  'concept-landscape-02': { src: '/images/concepts/landscape-02.webp', alt: 'AI design concept: Curved lawn bordered by pink muhly grass and flowering sage.' },
+  'concept-fence-01': { src: '/images/concepts/fence-01.webp', alt: 'AI design concept: Horizontal cedar privacy fence with upright posts and a top cap.' },
+  'concept-fence-02': { src: '/images/concepts/fence-02.webp', alt: 'AI design concept: Inside corner of a vertical cedar fence with exposed rails.' },
+  'concept-limestone-bed': { src: '/images/concepts/limestone-bed.webp', alt: 'AI design concept: Pink salvia and evergreen shrubs in a curved limestone bed beside a brick home', focal: '60%' },
+  'concept-garden-path': { src: '/images/concepts/garden-path.webp', alt: 'AI design concept: Flagstone steps through gravel and ornamental grasses in a backyard', focal: '60%' },
+  'concept-cedar-fence': { src: '/images/concepts/cedar-fence.webp', alt: 'AI design concept: Capped cedar privacy fence beside a brick house', focal: '60%' },
+  'concept-cedar-gate': { src: '/images/concepts/cedar-gate.webp', alt: 'AI design concept: Cedar side gate with black hardware and a concrete walk', focal: '60%' },
+
   'gable-mckinney-1': { src: '/images/hero/buckfin1-new.JPG', alt: 'Classic gable patio cover with cedar posts and white trusses in McKinney, Texas', focal: '18%' },
   'gable-mckinney-2': { src: '/images/hero/buckfin1.JPG', alt: 'Gable patio cover with outdoor furniture in McKinney, Texas', focal: '18%' },
   'gable-mckinney-ceiling': { src: '/images/hero/buckfin2.JPG', alt: 'Tongue-and-groove wood ceiling and fan inside a gable patio cover in McKinney, Texas' },
