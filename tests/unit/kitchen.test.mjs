@@ -4,11 +4,9 @@ import { loadTs } from '../helpers/load-ts.mjs';
 const {services} = await loadTs('src/content/services.ts');
 const {photos} = await loadTs('src/content/images.ts');
 const { projects } = await loadTs('src/content/projects.ts');
-test('kitchen ideas are labelled and separate from completed projects', () => {
-  for (const id of ['concept-kitchen-island', 'concept-kitchen-corner']) {
-    assert.match(photos[id]?.alt ?? '', /^AI design concept:/);
-    assert.ok(projects.every(p => ![p.cover, ...p.gallery].includes(id)));
-  }
+test('the AI kitchen ideas are removed from the site', () => {
+  assert.ok(!Object.keys(photos).some((id) => id.startsWith('concept-kitchen')));
+  assert.ok(projects.every((p) => ![p.cover, ...p.gallery].some((id) => id.startsWith('concept-kitchen'))));
 });
 test('Outdoor Living shows three distinct kitchen photos from the actual renovation', () => {
   const shots = services.find(s => s.slug === 'outdoor-living').gallery.map(id => photos[id].src);

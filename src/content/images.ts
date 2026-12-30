@@ -5,8 +5,6 @@ export type Focal = 'center' | 'top' | 'bottom' | `${number}%`;
 export type Photo = { src: string; alt: string; focal?: Focal };
 
 export const photos = {
-  'concept-kitchen-island': { src: '/images/concepts/kitchen-island.webp', alt: 'AI design concept: compact limestone grill island on an open concrete patio' },
-  'concept-kitchen-corner': { src: '/images/concepts/kitchen-corner.webp', alt: 'AI design concept: L-shaped brick outdoor kitchen with a stainless grill and counter seating' },
   'concept-landscape-03': { src: '/images/concepts/landscape-03.webp', alt: 'AI design concept: River rock and sedges along a narrow brick side yard.' },
   'concept-landscape-04': { src: '/images/concepts/landscape-04.webp', alt: 'AI design concept: Sage and daisies along the front walk of a brick ranch.' },
   'concept-landscape-05': { src: '/images/concepts/landscape-05.webp', alt: 'AI design concept: A flowering redbud and shaded planting beds in a small backyard.' },
