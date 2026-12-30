@@ -102,8 +102,8 @@ export default function Header() {
       data-open={open ? '' : undefined}
       className="fixed inset-x-0 top-0 z-50 border-b border-[var(--hdr-line)] bg-[var(--hdr-bg)] text-[var(--hdr-fg)] transition-[background-color,border-color] duration-250"
     >
-      <div className={cn('mx-auto flex items-center justify-between', pathname === '/' ? 'mx-auto w-[92%] max-w-[1296px] md:w-[90%]' : 'max-w-site px-4 sm:px-6', ' transition-[height] duration-250', scrolled ? 'h-16' : 'h-16 lg:h-20')}>
-        <Link href="/" className="font-display text-xl font-extrabold tracking-tighter lg:text-[28px]" aria-label="Structure1 home">
+      <div className={cn('mx-auto flex items-center justify-between', pathname === '/' ? 'mx-auto w-[92%] max-w-[1296px] md:w-[90%]' : 'max-w-site px-4 sm:px-6', 'transition-[height] duration-250', scrolled ? 'h-16' : pathname === '/' ? 'h-16 lg:h-20' : 'h-20')}>
+        <Link href="/" className={pathname === '/' ? 'font-display text-xl font-extrabold tracking-tighter lg:text-[28px]' : 'font-display text-xl font-bold tracking-tight'} aria-label="Structure1 home">
           Structure1
         </Link>
 
@@ -167,7 +167,7 @@ export default function Header() {
         id="mobile-menu"
         className={cn(
           'fixed inset-x-0 bottom-0 overflow-y-auto border-t border-gray-200 bg-white text-black transition-opacity duration-250 lg:hidden',
-          scrolled ? 'top-16' : 'top-20',
+          scrolled || pathname === '/' ? 'top-16' : 'top-20',
           open ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
         aria-hidden={!open}

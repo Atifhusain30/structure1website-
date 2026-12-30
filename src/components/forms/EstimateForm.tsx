@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, Fragment } from 'react';
 import Link from 'next/link';
 import { Check, Loader2 } from 'lucide-react';
 import { services } from '@/content/services';
@@ -7,13 +7,13 @@ import { company } from '@/content/company';
 import { cn } from '@/lib/utils';
 import { trackLead } from '@/lib/track';
 import { ATTRIBUTION_EVENT, recordTouch, sessionStore, type Attribution } from '@/lib/attribution';
-import { checkPhotos, FIELD_ORDER, PHOTO_TYPES, validateLead, type FieldErrors, type LeadField } from '@/lib/lead-validation';
+import { checkPhotos, PHOTO_TYPES, validateLead, type FieldErrors, type LeadField } from '@/lib/lead-validation';
 import { buildLeadEntries } from '@/lib/lead-payload';
 import { createLeadSubmitter, failureMessage } from '@/lib/lead-submit';
 import { offerNotice, serviceForOffer } from '@/lib/offer';
 
 const TIMELINES = ['As soon as possible', '1–3 months', '3–6 months', 'Just planning'];
-const field = 'h-12 w-full rounded border border-gray-400 bg-white px-4 text-body text-black placeholder:text-gray-500 focus:border-black focus:ring-2 focus:ring-black focus:ring-offset-1 aria-[invalid=true]:border-red-500';
+const field = 'h-12 w-full rounded border border-gray-400 bg-white px-4 text-body text-black placeholder:text-gray-500 focus:border-black focus:outline-none aria-[invalid=true]:border-red-500';
 const label = 'mb-1.5 block text-meta font-medium text-gray-700';
 
 const currentAttribution = () => recordTouch(window.location.href, document.referrer, sessionStore());
@@ -99,7 +99,9 @@ export default function EstimateForm({ cta = 'Request My Estimate', compact = fa
     const photos = checkPhotos(photoFiles);
     if (photos.error) errors.photos = photos.error;
     setFieldErrors(errors);
-    const first = FIELD_ORDER.find((k) => errors[k]);
+    const first = Array.from(form.elements)
+      .map((el) => (el as HTMLInputElement).name as LeadField)
+      .find((n) => Boolean(n && errors[n]));
     if (first) {
       setError('Please check the highlighted field' + (Object.keys(errors).length > 1 ? 's.' : '.'));
       (form.elements.namedItem(first) as HTMLElement | null)?.focus();
@@ -138,6 +140,63 @@ export default function EstimateForm({ cta = 'Request My Estimate', compact = fa
     );
   }
 
+  const fieldClass = compact ? cn(field, 'focus:ring-2 focus:ring-black focus:ring-offset-1') : field;
+  const serviceField = (
+    <div className={compact ? 'col-span-2' : undefined}>
+      <label htmlFor={id('service')} className={label}>
+        Project type <span className="text-gray-500">*</span>
+      </label>
+      <select ref={serviceRef} id={id('service')} name="service" required defaultValue="" className={fieldClass} {...invalid('service')}>
+        <option value="" disabled>
+          {compact ? 'Choose a service' : 'Select a project type'}
+        </option>
+        {services.map((s) => (
+          <option key={s.slug} value={s.name}>
+            {s.name}
+          </option>
+        ))}
+        <option value="Other">Other</option>
+      </select>
+      {fieldError('service')}
+    </div>
+  );
+  const nameField = (
+    <div className={compact ? 'col-span-2' : undefined}>
+      <label htmlFor={id('name')} className={label}>
+        {compact ? 'Full name' : 'Name'} <span className="text-gray-500">*</span>
+      </label>
+      <input id={id('name')} name="name" type="text" autoComplete="name" required className={fieldClass} {...invalid('name')} />
+      {fieldError('name')}
+    </div>
+  );
+  const phoneField = (
+    <div>
+      <label htmlFor={id('phone')} className={label}>
+        {compact ? 'Phone number' : 'Phone'} <span className="text-gray-500">*</span>
+      </label>
+      <input id={id('phone')} name="phone" type="tel" inputMode="tel" autoComplete="tel" required className={fieldClass} {...invalid('phone')} />
+      {fieldError('phone')}
+    </div>
+  );
+  const cityField = (
+    <div>
+      <label htmlFor={id('city')} className={label}>
+        {compact ? 'Project city' : 'Project address or city'} <span className="text-gray-500">*</span>
+      </label>
+      <input id={id('city')} name="city" type="text" autoComplete="address-level2" required placeholder={compact ? undefined : 'Frisco, Plano, Dallas…'} className={fieldClass} {...invalid('city')} />
+      {fieldError('city')}
+    </div>
+  );
+  const emailField = (
+    <div className={compact ? 'col-span-2' : undefined}>
+      <label htmlFor={id('email')} className={label}>
+        {compact ? 'Email address' : 'Email'} <span className="text-gray-500">*</span>
+      </label>
+      <input id={id('email')} name="email" type="email" autoComplete="email" required className={fieldClass} {...invalid('email')} />
+      {fieldError('email')}
+    </div>
+  );
+
   return (
     <form
       name="contact"
@@ -164,57 +223,15 @@ export default function EstimateForm({ cta = 'Request My Estimate', compact = fa
       )}
       {!compact && <p className="text-meta text-gray-500">Fields marked * are required.</p>}
       <div className={cn('grid', compact ? 'grid-cols-2 gap-x-3 gap-y-3.5 lg:gap-x-5 [&>div]:min-w-0' : 'sm:grid-cols-2 gap-5')}>
-        <div className={compact ? 'col-span-2' : undefined}>
-          <label htmlFor={id('service')} className={label}>
-            Project type <span className="text-gray-500">*</span>
-          </label>
-          <select ref={serviceRef} id={id('service')} name="service" required defaultValue="" className={field} {...invalid('service')}>
-            <option value="" disabled>
-              {compact ? 'Choose a service' : 'Select a project type'}
-            </option>
-            {services.map((s) => (
-              <option key={s.slug} value={s.name}>
-                {s.name}
-              </option>
-            ))}
-            <option value="Other">Other</option>
-          </select>
-          {fieldError('service')}
-        </div>
-        <div className={compact ? 'col-span-2' : undefined}>
-          <label htmlFor={id('name')} className={label}>
-            {compact ? 'Full name' : 'Name'} <span className="text-gray-500">*</span>
-          </label>
-          <input id={id('name')} name="name" type="text" autoComplete="name" required className={field} {...invalid('name')} />
-          {fieldError('name')}
-        </div>
-        <div>
-          <label htmlFor={id('phone')} className={label}>
-            {compact ? 'Phone number' : 'Phone'} <span className="text-gray-500">*</span>
-          </label>
-          <input id={id('phone')} name="phone" type="tel" inputMode="tel" autoComplete="tel" required className={field} {...invalid('phone')} />
-          {fieldError('phone')}
-        </div>
-        <div>
-          <label htmlFor={id('city')} className={label}>
-            {compact ? 'Project city' : 'Project address or city'} <span className="text-gray-500">*</span>
-          </label>
-          <input id={id('city')} name="city" type="text" autoComplete="address-level2" required placeholder={compact ? undefined : 'Frisco, Plano, Dallas…'} className={field} {...invalid('city')} />
-          {fieldError('city')}
-        </div>
-        <div className={compact ? 'col-span-2' : undefined}>
-          <label htmlFor={id('email')} className={label}>
-            {compact ? 'Email address' : 'Email'} <span className="text-gray-500">*</span>
-          </label>
-          <input id={id('email')} name="email" type="email" autoComplete="email" required className={field} {...invalid('email')} />
-          {fieldError('email')}
-        </div>
+        {(compact ? [serviceField, nameField, phoneField, cityField, emailField] : [nameField, phoneField, emailField, cityField, serviceField]).map((el, i) => (
+          <Fragment key={i}>{el}</Fragment>
+        ))}
         {!compact && (
           <div>
             <label htmlFor={id('timeline')} className={label}>
               Timeline
             </label>
-            <select id={id('timeline')} name="timeline" defaultValue="" className={field}>
+            <select id={id('timeline')} name="timeline" defaultValue="" className={fieldClass}>
               <option value="">When would you like to start?</option>
               {TIMELINES.map((t) => (
                 <option key={t} value={t}>

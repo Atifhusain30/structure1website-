@@ -394,3 +394,52 @@ test('a phone tap records Contact (a tap, not a completed call)', async () => {
   assert.equal(await page.evaluate(() => window.__fbq.filter((c) => c[1] === 'Lead').length), 0);
   await ctx.close();
 });
+
+test('the full /estimate and /contact forms keep their original field order and description box', async () => {
+  for (const route of ['/estimate', '/contact']) {
+    const { ctx, page } = await open(route);
+    const f = page.locator('form[data-estimate-form]').first();
+    const names = await f.locator('input[required], select[required]').evaluateAll((els) => els.map((e) => e.getAttribute('name')));
+    assert.deepEqual(names, ['name', 'phone', 'email', 'city', 'service'], `${route} order`);
+    assert.equal(await f.locator('textarea[name="message"]').count(), 1, `${route} keeps the description box`);
+    await ctx.close();
+  }
+});
+
+test('an empty submit focuses the first field shown on screen', async () => {
+  for (const [route, first] of [['/', 'service'], ['/estimate', 'name']]) {
+    const { ctx, page, posts } = await open(route);
+    const f = page.locator('form[data-estimate-form]').first();
+    await f.locator('button[type="submit"]').click();
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('name')), first, `${route} focuses ${first}`);
+    assert.equal(posts.length, 0);
+    await ctx.close();
+  }
+});
+
+test('the header on other pages keeps its height and the mobile menu sits flush below it', async () => {
+  for (const [route, h] of [['/services', 80], ['/', 64]]) {
+    const { ctx, page } = await open(route, { viewport: { width: 390, height: 844 } });
+    const bar = await page.locator('header[data-header] > div').first().boundingBox();
+    assert.equal(Math.round(bar.height), h, `${route} header height`);
+    await page.getByRole('button', { name: 'Open menu' }).click();
+    const menu = await page.locator('#mobile-menu').boundingBox();
+    assert.equal(Math.round(menu.y), h, `${route} menu starts at the header edge`);
+    await ctx.close();
+  }
+});
+
+test('Explore Financing discloses the vendor link, closes with Escape and returns focus', async () => {
+  const { ctx, page } = await open('/');
+  const btn = page.getByRole('button', { name: 'Explore Financing' });
+  await btn.click();
+  const a = page.locator('dialog a[href*="lyonfinancial.net"]');
+  assert.equal(await a.getAttribute('href'), 'https://www.lyonfinancial.net/apply/?utm_source=dealer&utm_medium=referral&lid=11-23807');
+  assert.equal(await a.getAttribute('target'), '_blank');
+  assert.equal(await a.getAttribute('rel'), 'noopener noreferrer');
+  assert.match(await page.locator('dialog').innerText(), /vendor with Lyon Financial/);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('dialog').isVisible(), false);
+  assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), 'Explore Financing');
+  await ctx.close();
+});
