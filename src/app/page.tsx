@@ -98,15 +98,6 @@ export default function HomePage() {
         <Button href="/projects/backyard-concrete-patio-kitchen-turf" variant="link" className="mt-6">View the full project</Button>
       </Section>
 
-      <Section id="kitchen-ideas">
-        <SectionHeader eyebrow="Design ideas" title="Outdoor kitchen ideas" text="Compare a compact grill island with an L-shaped counter that seats guests. These illustrations are for planning, not photos of completed work." />
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
-          <Photo id="concept-kitchen-island" ratio="16/9" sizes="(max-width: 767px) 100vw, 50vw" />
-          <Photo id="concept-kitchen-corner" ratio="16/9" sizes="(max-width: 767px) 100vw, 50vw" />
-        </div>
-        <Button href="/estimate?offer=patio-kitchen" className="mt-6">Request a free estimate</Button>
-      </Section>
-
       {reels.length > 0 && (
         <Section className="relative overflow-hidden md:pb-48">
           <JobSiteBackdrop />
