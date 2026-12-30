@@ -76,7 +76,7 @@ export default function HomePage() {
       <HomeProof projects={homeProofProjects()} />
 
       <Section id="services" tone="offwhite">
-        <SectionHeader eyebrow="AI design concepts" title="Ideas for your yard" text="Explore landscaping and fencing illustrations, separate from our completed work." />
+        <SectionHeader eyebrow="Design ideas" title="Ideas for your yard" text="Explore landscaping and fencing illustrations, separate from our completed work." />
         <div className="mt-7 grid gap-7 md:grid-cols-2">
           {services.filter(s => s.ideas).map(s => (
             <Link key={s.slug} href={`/services/${s.slug}#ideas`} className="group block">
@@ -99,7 +99,7 @@ export default function HomePage() {
       </Section>
 
       <Section id="kitchen-ideas">
-        <SectionHeader eyebrow="AI design concepts" title="Outdoor kitchen ideas" text="Compare a compact grill island with an L-shaped counter that seats guests. These illustrations are for planning, not photos of completed work." />
+        <SectionHeader eyebrow="Design ideas" title="Outdoor kitchen ideas" text="Compare a compact grill island with an L-shaped counter that seats guests. These illustrations are for planning, not photos of completed work." />
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           <Photo id="concept-kitchen-island" ratio="16/9" sizes="(max-width: 767px) 100vw, 50vw" />
           <Photo id="concept-kitchen-corner" ratio="16/9" sizes="(max-width: 767px) 100vw, 50vw" />
