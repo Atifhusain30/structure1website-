@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { photos, focalStyle, type Photo, type PhotoId } from '@/content/images';
 
-export default function ProjectGallery({ ids, title }: { ids: PhotoId[]; title: string }) {
+export default function ProjectGallery({ ids, title, concepts = false }: { ids: PhotoId[]; title: string; concepts?: boolean }) {
   const [index, setIndex] = useState<number | null>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -54,7 +54,7 @@ export default function ProjectGallery({ ids, title }: { ids: PhotoId[]; title: 
         className="relative block aspect-[16/9] w-full overflow-hidden bg-gray-200"
         aria-label={`Open photo 1 of ${ids.length}: ${cover.alt}`}
       >
-        <Image src={cover.src} alt={cover.alt} fill priority sizes="(max-width: 1280px) 100vw, 1280px" quality={85} className="object-cover" style={focalStyle(cover)} />
+        <Image src={cover.src} alt={cover.alt} fill priority={!concepts} sizes="(max-width: 1280px) 100vw, 1280px" quality={85} className="object-cover" style={focalStyle(cover)} />
       </button>
       {ids.length > 1 && (
         <ul className="mt-3 grid grid-cols-4 gap-3 md:grid-cols-6">
@@ -92,13 +92,14 @@ export default function ProjectGallery({ ids, title }: { ids: PhotoId[]; title: 
             touchX.current = null;
           }}
         >
+          {concepts && <p className="absolute left-4 top-5 text-small text-white">AI design concept</p>}
           <button ref={closeBtn} data-lightbox-control="" type="button" onClick={close} aria-label="Close" className="absolute right-3 top-3 z-10 flex h-12 w-12 items-center justify-center text-white hover:text-white/70">
             <X className="h-6 w-6" />
           </button>
           <div className="relative h-[80vh] w-full max-w-6xl">
             <Image src={current.src} alt={current.alt} fill sizes="100vw" quality={88} className="object-contain" />
           </div>
-          <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-meta text-white/70">
+          <p aria-live="polite" className="absolute bottom-4 left-1/2 -translate-x-1/2 text-meta text-white/70">
             {index + 1} / {ids.length}
           </p>
           {ids.length > 1 && (

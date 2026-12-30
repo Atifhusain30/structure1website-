@@ -7,9 +7,9 @@ import TrustBar from '@/components/sections/TrustBar';
 import CTASection from '@/components/sections/CTASection';
 
 export const metadata: Metadata = {
-  title: 'Outdoor Living & Concrete Contractor in Dallas-Fort Worth',
+  title: 'DFW Outdoor Living, Concrete, Landscaping & Fencing',
   description:
-    'Patio covers, concrete, stamped concrete, driveways, outdoor living, and remodeling in Dallas-Fort Worth. One in-house crew, permits handled, free estimates.',
+    'Explore Dallas–Fort Worth patio covers, concrete, driveways, outdoor living, landscaping, fencing and remodeling. Request a free estimate.',
   alternates: { canonical: '/services' },
 };
 
@@ -19,7 +19,7 @@ export default function ServicesPage() {
       <PageHero
         crumbs={[{ label: 'Services' }]}
         title="What Structure1 builds"
-        lead="Patio covers and concrete are the core. Outdoor living projects combine them. Every job includes drawings, engineering, permits, and a 2-year workmanship warranty."
+        lead="Patio covers and concrete are the core. Explore landscaping and fencing for the rest of your yard, or plan the entire outdoor space together."
         photo="gable-dfw"
       />
       <Section>

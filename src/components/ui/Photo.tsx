@@ -36,6 +36,7 @@ export default function Photo({
     : { className: 'object-cover', style: focalStyle(p) };
   return (
     <div className={cn('relative overflow-hidden bg-gray-200', ratios[ratio], hover && 'photo-hover', className)}>
+      {id.startsWith('concept-') && <span className="absolute left-2 top-2 z-10 bg-black/80 px-2 py-1 text-xs text-white">AI design concept</span>}
       <Image
         src={p.src}
         alt={p.alt}

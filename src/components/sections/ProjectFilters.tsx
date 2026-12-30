@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { projects, inServiceFamily } from '@/content/projects';
 import { services } from '@/content/services';
 import { cn } from '@/lib/utils';
 
@@ -22,7 +23,7 @@ export default function ProjectFilters({ service }: { service?: string }) {
           All
         </Link>
       </li>
-      {services.map((s) => (
+      {services.filter((s) => projects.some((p) => inServiceFamily(p, s.slug))).map((s) => (
         <li key={s.slug}>
           <Link href={href(s.slug)} className={chip(service === s.slug)}>
             {s.name}

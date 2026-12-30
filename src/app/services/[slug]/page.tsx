@@ -1,3 +1,4 @@
+import ProjectGallery from '@/components/sections/ProjectGallery';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -30,6 +31,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function ServicePage({ params }: { params: { slug: string } }) {
   const s = getService(params.slug);
   if (!s) notFound();
+  const yard = s.slug === 'landscaping' || s.slug === 'fencing';
+  const estimateHref = yard ? `/estimate?offer=${s.slug}` : '/estimate';
   const projects = projectsForService(s.slug);
   const faqs = faqsFor(s.faqIds);
   const schema = {
@@ -39,20 +42,30 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
     serviceType: s.name,
     description: s.seo.description,
     url: `${company.url}/services/${s.slug}`,
-    image: encodeURI(`${company.url}${photos[s.hero].src}`),
+    ...(s.ideas ? {} : { image: encodeURI(`${company.url}${photos[s.hero].src}`) }),
     provider: { '@id': `${company.url}/#business` },
     areaServed: cities.map((c) => ({ '@type': 'City', name: c.name })),
   };
   return (
     <>
-      <PageHero crumbs={[{ label: 'Services', href: '/services' }, { label: s.name }]} eyebrow="Services" title={`${s.name} in Dallas–Fort Worth`} lead={s.lead} photo={s.hero} action={s.slug === 'patio-covers' ? { href: '/estimate?offer=patio-cover', label: 'Get a Free Patio Cover Estimate' } : undefined} />
-      <Section className="pb-0 md:pb-0">
-        <div className="grid grid-cols-3 gap-3 md:gap-6">
-          {s.gallery.map((id) => (
-            <Photo key={id} id={id} ratio="4/3" sizes="33vw" />
-          ))}
-        </div>
-      </Section>
+      <PageHero crumbs={[{ label: 'Services', href: '/services' }, { label: s.name }]} eyebrow="Services" title={`${s.name} in Dallas–Fort Worth`} lead={s.lead} photo={s.hero} action={s.slug === 'patio-covers' ? { href: '/estimate?offer=patio-cover', label: 'Get a Free Patio Cover Estimate' } : yard ? { href: estimateHref, label: `Request a ${s.name} Estimate` } : undefined} />
+      {s.ideas && (
+        <Section id="ideas" className="pb-0 md:pb-0">
+          <SectionHeader eyebrow="AI design concepts" title={`${s.name} ideas`} text="These illustrations are for planning, not photos of completed projects. Select an image to enlarge it." />
+          <div className="mt-6" data-ideas="">
+            <ProjectGallery ids={s.ideas} title={`${s.name} design ideas`} concepts />
+          </div>
+        </Section>
+      )}
+      {s.gallery.length > 0 && (
+        <Section className="pb-0 md:pb-0">
+          <div className="grid grid-cols-3 gap-3 md:gap-6">
+            {s.gallery.map((id) => (
+              <Photo key={id} id={id} ratio="4/3" sizes="33vw" />
+            ))}
+          </div>
+        </Section>
+      )}
       <Section>
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -108,7 +121,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
             </ul>
           </div>
           <div>
-            <SectionHeader eyebrow="Construction" title="How we build it" />
+            <SectionHeader eyebrow="Construction" title={yard ? "What to plan for" : "How we build it"} />
             <ol className="mt-8 space-y-4">
               {s.construction.map((c, i) => (
                 <li key={i} className="flex gap-4 text-small text-gray-700">
@@ -142,10 +155,8 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
           ))}
         </ul>
       </Section>
-      <Section>
-        <RelatedGuides topic={s.topic} />
-      </Section>
-      <CTASection heading={`Planning ${s.name.toLowerCase()}?`} text="Tell us about the space. We reply within one business day and walk the site with you before quoting." cta="Discuss Your Project" />
+      {!yard && <Section><RelatedGuides topic={s.topic} /></Section>}
+      <CTASection heading={`Planning ${s.name.toLowerCase()}?`} href={estimateHref} text={yard ? 'Tell us your city, the approximate size of the area and what you want to change.' : 'Tell us about the space. We reply within one business day and walk the site with you before quoting.'} cta="Discuss Your Project" />
       <JsonLd data={schema} />
     </>
   );

@@ -71,9 +71,9 @@ test('home page order: hero, then project proof before services; the long Recent
 
 test('hero copy uses the approved hierarchy and keeps both actions', () => {
   const src = read('src/components/home/Hero.tsx');
-  assert.match(src, /Patio covers &amp; outdoor living · Dallas–Fort Worth|Patio covers & outdoor living · Dallas–Fort Worth/);
-  assert.match(src, /Make more room for life outside\./);
-  assert.match(src, /Custom patio covers and outdoor kitchens planned around your home and how you want to use the space\./);
+  assert.match(src, /Residential construction · Dallas–Fort Worth/);
+  assert.match(src, /Home additions &amp; outdoor living/);
+  assert.match(src, /divisions.map/);
   assert.match(src, /See the work/);
   assert.match(src, /href="#hero-estimate"/);
   assert.match(src, /\bpriority\b/, 'hero photo stays the eager LCP image');

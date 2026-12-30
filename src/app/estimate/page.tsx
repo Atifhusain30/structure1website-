@@ -6,8 +6,8 @@ import { company } from '@/content/company';
 import { trust } from '@/content/trust';
 
 export const metadata: Metadata = {
-  title: 'Get a Free Estimate | Patio Covers & Concrete in Dallas-Fort Worth',
-  description: 'Request a free, itemized estimate for a patio cover or concrete project in Dallas-Fort Worth. We reply within one business day.',
+  title: 'Request a Project Estimate in Dallas–Fort Worth',
+  description: 'Request a Dallas–Fort Worth estimate for patio covers, concrete, landscaping, fencing or remodeling. Share your city, project details and photos.',
   alternates: { canonical: '/estimate' },
 };
 

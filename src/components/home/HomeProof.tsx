@@ -1,3 +1,6 @@
+'use client';
+import { useState } from 'react';
+import { projects as portfolio } from '@/content/projects';
 import Link from 'next/link';
 import Photo from '@/components/ui/Photo';
 import Button from '@/components/ui/Button';
@@ -12,12 +15,19 @@ import type { Project } from '@/content/types';
  * card is a single tab stop.
  */
 export default function HomeProof({ projects }: { projects: Project[] }) {
+  const [selected, setSelected] = useState('Featured');
+  const filters = ['Featured', 'All', 'Patio covers', 'Concrete', 'Outdoor living', 'Structures'];
+  const rows = selected === 'Featured' ? projects : portfolio.filter(p => {
+    if (selected === 'All') return true;
+    const label: Record<string, string> = { 'patio-covers': 'Patio covers', remodeling: 'Structures', 'outdoor-living': 'Outdoor living', concrete: 'Concrete', 'stamped-concrete': 'Concrete', 'driveways-walkways': 'Concrete' };
+    return label[p.service] === selected;
+  });
   return (
-    <section data-home-proof="" aria-labelledby="home-proof-title" className="bg-white py-14 text-black md:py-20">
+    <section id="work" data-home-proof="" aria-label="Completed projects" className="bg-white py-14 text-black md:py-20">
       <Container>
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <SectionHeader title="Recent projects" text="Real projects, photographed on site when we finished." />
+            <SectionHeader title="Our work across DFW" text="Choose a project to see the photos, materials and scope." />
           </div>
           <div className="lg:col-span-5 lg:text-right">
             <Button href="/projects" variant="link">
@@ -25,8 +35,12 @@ export default function HomeProof({ projects }: { projects: Project[] }) {
             </Button>
           </div>
         </div>
-        <ul className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-3">
-          {projects.map((p) => {
+        <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter completed projects">
+          {filters.map(label => <button key={label} type="button" aria-pressed={label === selected} onClick={() => setSelected(label)} className="min-h-11 border border-gray-500 px-4 text-small hover:underline aria-pressed:bg-black aria-pressed:text-white">{label}</button>)}
+        </div>
+        <p aria-live="polite" className="sr-only">{rows.length} projects shown</p>
+        <ul className="mt-6 grid gap-x-6 gap-y-10 md:grid-cols-3">
+          {rows.map((p) => {
             const service = getService(p.service);
             return (
               <li key={p.slug} data-proof-card="" className="flex flex-col">
