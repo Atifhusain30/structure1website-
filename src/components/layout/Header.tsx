@@ -102,8 +102,8 @@ export default function Header() {
       data-open={open ? '' : undefined}
       className="fixed inset-x-0 top-0 z-50 border-b border-[var(--hdr-line)] bg-[var(--hdr-bg)] text-[var(--hdr-fg)] transition-[background-color,border-color] duration-250"
     >
-      <div className={cn('mx-auto flex max-w-site items-center justify-between px-4 sm:px-6 transition-[height] duration-250', scrolled ? 'h-16' : 'h-20')}>
-        <Link href="/" className="font-display text-xl font-bold tracking-tight" aria-label="Structure1 home">
+      <div className={cn('mx-auto flex items-center justify-between', pathname === '/' ? 'mx-auto w-[92%] max-w-[1296px] md:w-[90%]' : 'max-w-site px-4 sm:px-6', ' transition-[height] duration-250', scrolled ? 'h-16' : 'h-16 lg:h-20')}>
+        <Link href="/" className="font-display text-xl font-extrabold tracking-tighter lg:text-[28px]" aria-label="Structure1 home">
           Structure1
         </Link>
 
@@ -133,7 +133,10 @@ export default function Header() {
               </ul>
             </div>
           </div>
-          {links.map((l) => (
+          {pathname === '/' ? <>
+            <a href="#work" className={nav}>Our work</a>
+            <a href="#financing" className="text-sm font-semibold hover:underline">Financing</a>
+          </> : links.map((l) => (
             <Link key={l.href} href={l.href} className={isActive(l.href) ? active : nav}>
               {l.label}
             </Link>
@@ -144,11 +147,12 @@ export default function Header() {
           <a href={`tel:${company.phoneRaw}`} className={nav}>
             {company.phone}
           </a>
-          <Link href="/estimate" className="inline-flex h-11 items-center bg-[var(--hdr-cta-bg)] px-5 text-sm font-medium text-[var(--hdr-cta-fg)] transition-colors hover:bg-[var(--hdr-cta-hover)]">
+          {pathname !== '/' && <Link href="/estimate" className="inline-flex h-11 items-center bg-[var(--hdr-cta-bg)] px-5 text-sm font-medium text-[var(--hdr-cta-fg)] transition-colors hover:bg-[var(--hdr-cta-hover)]">
             Get a Free Estimate
-          </Link>
+          </Link>}
         </div>
 
+        {pathname === '/' && <a href="#financing" className="inline-flex min-h-11 items-center text-sm font-semibold lg:hidden">Financing</a>}
         <div className="flex items-center gap-1 lg:hidden">
           <a href={`tel:${company.phoneRaw}`} aria-label={`Call ${company.phone}`} className="flex h-11 w-11 items-center justify-center">
             <Phone className="h-5 w-5" />

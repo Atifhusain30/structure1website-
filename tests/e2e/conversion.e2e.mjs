@@ -114,32 +114,16 @@ for (const route of ['/', '/estimate', '/contact']) {
   });
 }
 
-test('mobile hero leads with an estimate CTA that keyboard users can follow to the form', async () => {
+test('mobile Option 1 starts the estimate form on the first screen and keeps keyboard order', async () => {
   const { ctx, page } = await open('/', { viewport: { width: 390, height: 844 } });
-  const hero = page.locator('section[data-dark-hero]');
-  const cta = hero.getByRole('link', { name: /free estimate/i });
-  assert.equal(await cta.count(), 1);
-  const box = await cta.boundingBox();
-  assert.ok(box && box.y + box.height <= 844, 'estimate CTA is on the first screen');
-  const work = hero.getByRole('link', { name: 'See the work' });
-  assert.equal(await work.getAttribute('href'), '#work', 'gallery stays as the secondary action');
-  const order = await hero.evaluate((h) => {
-    const links = [...h.querySelectorAll('a')].map((a) => a.textContent.trim());
-    return [links.findIndex((t) => /free estimate/i.test(t)), links.indexOf('See the work')];
-  });
-  assert.ok(order[0] > -1 && order[0] < order[1], 'estimate CTA comes before the gallery link');
-  const href = await cta.getAttribute('href');
-  assert.ok(href.startsWith('#') && (await page.locator(href).count()) === 1, `CTA target ${href} exists`);
-  await cta.focus();
-  await page.keyboard.press('Enter');
-  await page.waitForTimeout(600);
-  const nameBox = await form(page).locator('[name="name"]').boundingBox();
-  assert.ok(nameBox && nameBox.y >= 0 && nameBox.y + nameBox.height <= 844, 'form is scrolled into view');
-  for (let i = 0; i < 4; i++) {
-    await page.keyboard.press('Tab');
-    if (await page.evaluate(() => document.activeElement?.getAttribute('name') === 'name')) break;
+  const f = form(page);
+  for (const name of ['service', 'name']) {
+    const box = await f.locator(`[name="${name}"]`).boundingBox();
+    assert.ok(box && box.y >= 0 && box.y + box.height <= 844, `${name} is on the first screen`);
   }
-  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('name')), 'name', 'Tab continues into the form');
+  await f.locator('[name="service"]').focus();
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('name')), 'name');
   await ctx.close();
 });
 

@@ -83,24 +83,19 @@ function worstCaseContrast({ bg, fg }) {
   return contrast(over(parse(fg), ground), ground);
 }
 
-test('desktop: the header over the hero has a dark, readable backdrop and turns white once scrolled', async () => {
+test('desktop: the Option 1 header is white with readable navigation before and after scrolling', async () => {
   const { page, close } = await open('/');
-  const top = await headerColors(page, 'nav[aria-label="Main"] > a');
-  const bg = parse(top.bg);
-  assert.ok(bg.a >= 0.7, `backdrop is mostly opaque (alpha ${bg.a})`);
-  assert.ok(lum(bg) < 0.05, 'backdrop is dark');
-  assert.ok(worstCaseContrast(top) >= 4.5, `nav text stays readable over a white sky (${worstCaseContrast(top).toFixed(2)}:1)`);
-  const logo = await headerColors(page, 'a[aria-label="Structure1 home"]');
-  assert.ok(worstCaseContrast(logo) >= 7, `logo contrast ${worstCaseContrast(logo).toFixed(2)}:1`);
-  const phone = await headerColors(page, 'a[href^="tel:"]');
-  assert.ok(worstCaseContrast(phone) >= 4.5, `phone contrast ${worstCaseContrast(phone).toFixed(2)}:1`);
-
-  await page.mouse.wheel(0, 600);
-  await page.waitForFunction(() => document.querySelector('header[data-header]').hasAttribute('data-scrolled'));
-  await page.waitForTimeout(400);
-  const scrolled = await headerColors(page, 'nav[aria-label="Main"] > a');
-  assert.equal(scrolled.bg, 'rgb(255, 255, 255)', 'scrolled header is white');
-  assert.ok(contrast(parse(scrolled.fg), WHITE) >= 4.5, 'scrolled nav text is dark');
+  for (const step of ['top', 'scrolled']) {
+    if (step === 'scrolled') {
+      await page.mouse.wheel(0, 600);
+      await page.waitForFunction(() => document.querySelector('header[data-header]').hasAttribute('data-scrolled'));
+    }
+    for (const sel of ['nav[aria-label="Main"] > a', 'a[aria-label="Structure1 home"]', 'a[href^="tel:"]']) {
+      const c = await headerColors(page, sel);
+      assert.equal(c.bg, 'rgb(255, 255, 255)', `${step} header is white`);
+      assert.ok(contrast(parse(c.fg), WHITE) >= 4.5, `${step} ${sel} is readable`);
+    }
+  }
   await close();
 });
 
@@ -118,7 +113,7 @@ test('desktop: the services dropdown still opens from the keyboard and closes on
   await close();
 });
 
-test('focus rings are visible (white) on the dark header and the hero actions', async () => {
+test('focus rings are visible on the white header, photo controls and estimate fields', async () => {
   const { page, close } = await open('/');
   await page.keyboard.press('Tab');
   // Skip anything before the logo (e.g. a skip link) until a header link has focus.
@@ -130,7 +125,7 @@ test('focus rings are visible (white) on the dark header and the hero actions', 
   const ring = await page.evaluate(`(${ringOf})(document.activeElement)`);
   assert.ok(ring.visible, 'header link shows :focus-visible');
   assert.equal(ring.style, 'solid');
-  assert.equal(ring.color, 'rgb(255, 255, 255)', 'header focus ring is white on the dark backdrop');
+  assert.notEqual(ring.color, 'rgb(255, 255, 255)', 'header focus ring is visible on white');
   // Reach the hero action and the first form field by keyboard, so :focus-visible genuinely applies.
   const tabTo = async (match) => {
     for (let i = 0; i < 40; i++) {
@@ -139,9 +134,9 @@ test('focus rings are visible (white) on the dark header and the hero actions', 
     }
     throw new Error('focus never reached the target');
   };
-  const heroRing = await tabTo(() => document.activeElement?.textContent?.trim() === 'See the work');
+  const heroRing = await tabTo(() => document.activeElement?.getAttribute('aria-label') === 'Previous project');
   assert.ok(heroRing.visible && heroRing.style === 'solid');
-  assert.equal(heroRing.color, 'rgb(255, 255, 255)', 'hero action focus ring is white');
+  assert.equal(heroRing.color, 'rgb(255, 255, 255)', 'photo control focus ring is white');
   // Form fields show focus with a black border (their outline is suppressed); the white ring must not leak in.
   const formRing = await tabTo(() => document.activeElement?.getAttribute('name') === 'name');
   assert.ok(formRing.visible);
@@ -180,7 +175,7 @@ for (const [width, height, key] of [
 ]) {
   test(`hero at ${width}px: one eager photo, the wide renovation shot, cropped for this width`, async () => {
     const { page, close } = await open('/', { width, height });
-    const imgs = page.locator('section[data-dark-hero] img');
+    const imgs = page.locator('section[data-estimate-hero] img');
     assert.equal(await imgs.count(), 1, 'one hero image, not separate desktop and mobile copies');
     const info = await imgs.first().evaluate((img) => ({
       src: img.currentSrc || img.src,
@@ -202,26 +197,23 @@ for (const [width, height, key] of [
   });
 }
 
-test('hero copy: label, headline and supporting line, with both actions kept', async () => {
+test('Option 1 hero: real photo copy, visible estimate form, then financing', async () => {
   const { page, close } = await open('/');
-  const hero = page.locator('section[data-dark-hero]');
-  assert.match(await hero.innerText(), /Residential construction · Dallas–Fort Worth/i);
+  const hero = page.locator('section[data-estimate-hero]');
+  assert.match(await hero.innerText(), /Dallas–Fort Worth · Residential construction/i);
   assert.equal((await hero.locator('h1').innerText()).trim(), 'Home additions & outdoor living.');
-  assert.match(await hero.innerText(), /Explore patio covers, concrete work and backyard renovations/);
-  assert.equal(await hero.getByRole('link', { name: 'See the work' }).getAttribute('href'), '#work');
-  assert.ok(await page.locator('#hero-estimate form[data-estimate-form]').isVisible(), 'desktop estimate link has a separate form destination');
+  assert.ok(await hero.locator('#hero-estimate form[data-estimate-form]').isVisible());
+  assert.equal(await hero.locator('[type="checkbox"]').getAttribute('value'), 'Send me financing information.');
+  assert.ok(await page.locator('#financing').getByRole('button', { name: 'Explore Financing' }).isVisible());
   await close();
 });
 
-test('mobile at 360px: the estimate button is on the first screen and jumps to the form', async () => {
+test('mobile at 360px: the estimate form starts on the first screen', async () => {
   const { page, close } = await open('/', { width: 360, height: 740 });
-  const cta = page.locator('section[data-dark-hero]').getByRole('link', { name: /free estimate/i });
-  const box = await cta.boundingBox();
-  assert.ok(box && box.y + box.height <= 740, 'estimate CTA is on the first screen');
-  await cta.click();
-  await page.waitForTimeout(600);
-  const nameBox = await page.locator('#hero-estimate [name="name"]').boundingBox();
-  assert.ok(nameBox && nameBox.y >= 0 && nameBox.y + nameBox.height <= 740, 'form is scrolled into view');
+  for (const name of ['service', 'name']) {
+    const box = await page.locator(`#hero-estimate [name="${name}"]`).boundingBox();
+    assert.ok(box && box.y >= 0 && box.y + box.height <= 740, `${name} is on the first screen`);
+  }
   await close();
 });
 
@@ -231,7 +223,7 @@ test('three real projects follow the hero, before services, each linking to its 
     const all = [...document.querySelectorAll('main section, main [data-home-proof]')];
     const at = (el) => (el ? all.indexOf(el) : -1);
     return {
-      hero: at(document.querySelector('section[data-dark-hero]')),
+      hero: at(document.querySelector('section[data-estimate-hero]')),
       proof: at(document.querySelector('[data-home-proof]')),
       services: at(document.getElementById('services')),
     };
@@ -282,17 +274,17 @@ for (const width of WIDTHS) {
   });
 }
 
-test('estimate form: field borders meet 3:1 against white, required fields unchanged, description marked optional', async () => {
+test('estimate form: field borders meet 3:1, required fields unchanged, financing info stays optional', async () => {
   const { page, close } = await open('/');
   const f = page.locator('#hero-estimate form[data-estimate-form]');
   const border = await f.locator('[name="name"]').evaluate((el) => getComputedStyle(el).borderTopColor);
   assert.ok(contrast(parse(border), WHITE) >= 3, `input border contrast ${contrast(parse(border), WHITE).toFixed(2)}:1`);
   const required = await f.locator('[required]').evaluateAll((els) => els.map((e) => e.getAttribute('name')));
-  assert.deepEqual(required, ['name', 'phone', 'email', 'city', 'service']);
+  assert.deepEqual(required, ['service', 'name', 'phone', 'city', 'email']);
   const names = await f.locator('input:not([type="hidden"]):not([name="bot-field"]), select, textarea').evaluateAll((els) => els.map((e) => e.getAttribute('name')));
-  assert.deepEqual(names, ['name', 'phone', 'email', 'city', 'service', 'message'], 'compact field order unchanged');
-  const msgLabel = await f.locator('label[for]').filter({ hasText: /Project description/ }).innerText();
-  assert.match(msgLabel, /optional/i);
+  assert.deepEqual(names, ['service', 'name', 'phone', 'city', 'email', 'message'], 'Option 1 field order');
+  assert.equal(await f.locator('[name="message"]').getAttribute('type'), 'checkbox');
+  assert.match(await f.innerText(), /This is an estimate request, not a loan application/);
   assert.equal(await f.locator('a[href="/privacy"]').count(), 1);
   await close();
 });

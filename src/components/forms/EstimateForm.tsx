@@ -13,7 +13,7 @@ import { createLeadSubmitter, failureMessage } from '@/lib/lead-submit';
 import { offerNotice, serviceForOffer } from '@/lib/offer';
 
 const TIMELINES = ['As soon as possible', '1–3 months', '3–6 months', 'Just planning'];
-const field = 'h-12 w-full rounded border border-gray-400 bg-white px-4 text-body text-black placeholder:text-gray-500 focus:border-black focus:outline-none aria-[invalid=true]:border-red-500';
+const field = 'h-12 w-full rounded border border-gray-400 bg-white px-4 text-body text-black placeholder:text-gray-500 focus:border-black focus:ring-2 focus:ring-black focus:ring-offset-1 aria-[invalid=true]:border-red-500';
 const label = 'mb-1.5 block text-meta font-medium text-gray-700';
 
 const currentAttribution = () => recordTouch(window.location.href, document.referrer, sessionStore());
@@ -162,43 +162,15 @@ export default function EstimateForm({ cta = 'Request My Estimate', compact = fa
           You&apos;re asking about: <span className="font-medium text-black">{notice}</span>
         </p>
       )}
-      <p className="text-meta text-gray-500">Fields marked * are required.</p>
-      <div className={cn('grid sm:grid-cols-2', compact ? 'gap-4' : 'gap-5')}>
-        <div>
-          <label htmlFor={id('name')} className={label}>
-            Name <span className="text-gray-500">*</span>
-          </label>
-          <input id={id('name')} name="name" type="text" autoComplete="name" required className={field} {...invalid('name')} />
-          {fieldError('name')}
-        </div>
-        <div>
-          <label htmlFor={id('phone')} className={label}>
-            Phone <span className="text-gray-500">*</span>
-          </label>
-          <input id={id('phone')} name="phone" type="tel" inputMode="tel" autoComplete="tel" required className={field} {...invalid('phone')} />
-          {fieldError('phone')}
-        </div>
-        <div>
-          <label htmlFor={id('email')} className={label}>
-            Email <span className="text-gray-500">*</span>
-          </label>
-          <input id={id('email')} name="email" type="email" autoComplete="email" required className={field} {...invalid('email')} />
-          {fieldError('email')}
-        </div>
-        <div>
-          <label htmlFor={id('city')} className={label}>
-            {compact ? 'City' : 'Project address or city'} <span className="text-gray-500">*</span>
-          </label>
-          <input id={id('city')} name="city" type="text" autoComplete="address-level2" required placeholder="Frisco, Plano, Dallas…" className={field} {...invalid('city')} />
-          {fieldError('city')}
-        </div>
-        <div className={compact ? 'sm:col-span-2' : undefined}>
+      {!compact && <p className="text-meta text-gray-500">Fields marked * are required.</p>}
+      <div className={cn('grid', compact ? 'grid-cols-2 gap-x-3 gap-y-3.5 lg:gap-x-5 [&>div]:min-w-0' : 'sm:grid-cols-2 gap-5')}>
+        <div className={compact ? 'col-span-2' : undefined}>
           <label htmlFor={id('service')} className={label}>
             Project type <span className="text-gray-500">*</span>
           </label>
           <select ref={serviceRef} id={id('service')} name="service" required defaultValue="" className={field} {...invalid('service')}>
             <option value="" disabled>
-              Select a project type
+              {compact ? 'Choose a service' : 'Select a project type'}
             </option>
             {services.map((s) => (
               <option key={s.slug} value={s.name}>
@@ -208,6 +180,34 @@ export default function EstimateForm({ cta = 'Request My Estimate', compact = fa
             <option value="Other">Other</option>
           </select>
           {fieldError('service')}
+        </div>
+        <div className={compact ? 'col-span-2' : undefined}>
+          <label htmlFor={id('name')} className={label}>
+            {compact ? 'Full name' : 'Name'} <span className="text-gray-500">*</span>
+          </label>
+          <input id={id('name')} name="name" type="text" autoComplete="name" required className={field} {...invalid('name')} />
+          {fieldError('name')}
+        </div>
+        <div>
+          <label htmlFor={id('phone')} className={label}>
+            {compact ? 'Phone number' : 'Phone'} <span className="text-gray-500">*</span>
+          </label>
+          <input id={id('phone')} name="phone" type="tel" inputMode="tel" autoComplete="tel" required className={field} {...invalid('phone')} />
+          {fieldError('phone')}
+        </div>
+        <div>
+          <label htmlFor={id('city')} className={label}>
+            {compact ? 'Project city' : 'Project address or city'} <span className="text-gray-500">*</span>
+          </label>
+          <input id={id('city')} name="city" type="text" autoComplete="address-level2" required placeholder={compact ? undefined : 'Frisco, Plano, Dallas…'} className={field} {...invalid('city')} />
+          {fieldError('city')}
+        </div>
+        <div className={compact ? 'col-span-2' : undefined}>
+          <label htmlFor={id('email')} className={label}>
+            {compact ? 'Email address' : 'Email'} <span className="text-gray-500">*</span>
+          </label>
+          <input id={id('email')} name="email" type="email" autoComplete="email" required className={field} {...invalid('email')} />
+          {fieldError('email')}
         </div>
         {!compact && (
           <div>
@@ -224,6 +224,12 @@ export default function EstimateForm({ cta = 'Request My Estimate', compact = fa
             </select>
           </div>
         )}
+        {compact ? (
+          <label className="col-span-2 flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+            <input type="checkbox" name="message" value="Send me financing information." className="h-5 w-5 shrink-0 accent-black" />
+            Send me financing information.
+          </label>
+        ) : (
         <div className="sm:col-span-2">
           <label htmlFor={id('message')} className={label}>
             Project description <span className="font-normal text-gray-500">(optional)</span>
@@ -236,6 +242,7 @@ export default function EstimateForm({ cta = 'Request My Estimate', compact = fa
             className={cn(field, 'h-auto py-3')}
           />
         </div>
+        )}
         {!compact && (
           <div className="sm:col-span-2">
             <label htmlFor={id('photos')} className={label}>
@@ -267,7 +274,7 @@ export default function EstimateForm({ cta = 'Request My Estimate', compact = fa
         <button
           type="submit"
           disabled={state === 'sending'}
-          className={cn('inline-flex h-12 items-center justify-center gap-2 bg-black px-6 text-sm font-medium text-white hover:bg-charcoal disabled:opacity-60', compact && 'w-full')}
+          className={cn('inline-flex h-12 items-center justify-center gap-2 bg-black px-6 text-sm font-medium text-white hover:bg-charcoal disabled:opacity-60', compact && 'relative min-h-[54px] w-full rounded text-base font-bold after:absolute after:right-4 sm:after:content-[\'→\']')}
         >
           {state === 'sending' ? (
             <>
@@ -277,9 +284,9 @@ export default function EstimateForm({ cta = 'Request My Estimate', compact = fa
             cta
           )}
         </button>
-        <p className="text-meta text-gray-500">
+        <p className={cn('text-meta text-gray-600', compact && 'text-center')}>
           {!compact && 'We reply within one business day. No spam, no obligation. '}
-          We use these details to reply about your project.{' '}
+          {compact ? 'This is an estimate request, not a loan application.' : 'We use these details to reply about your project.'}{' '}
           <Link href="/privacy" className="underline underline-offset-4">
             Privacy policy
           </Link>

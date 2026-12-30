@@ -5,7 +5,7 @@ import Section from '@/components/layout/Section';
 import SectionHeader from '@/components/sections/SectionHeader';
 import TrustBar from '@/components/sections/TrustBar';
 import EstimateForm from '@/components/forms/EstimateForm';
-import Eyebrow from '@/components/ui/Eyebrow';
+import Financing from '@/components/home/Financing';
 import Link from 'next/link';
 import ReelStrip from '@/components/sections/ReelStrip';
 import JobSiteBackdrop from '@/components/sections/JobSiteBackdrop';
@@ -16,7 +16,7 @@ import ServiceAreaGrid from '@/components/sections/ServiceAreaGrid';
 import CTASection from '@/components/sections/CTASection';
 import Photo from '@/components/ui/Photo';
 import Button from '@/components/ui/Button';
-import { services } from '@/content/services';
+import { services, divisions, getService } from '@/content/services';
 import { reels } from '@/content/reels';
 import { why } from '@/content/trust';
 import { company } from '@/content/company';
@@ -27,7 +27,47 @@ export const metadata: Metadata = { title: { absolute: 'Structure1 Builds | DFW 
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <Hero>
+        <div id="hero-estimate" tabIndex={-1} className="min-w-0 scroll-mt-20 bg-[#f3f4f1] px-5 py-7 text-[#191c1b] lg:px-[3.6vw] lg:py-9 2xl:px-[52px]">
+          <h2 className="text-3xl font-semibold leading-tight tracking-[-.04em] lg:text-[38px]">Get a free estimate</h2>
+          <p className="mb-5 mt-2 text-base text-gray-700">Tell us what you’re planning. We’ll follow up to discuss your project.</p>
+          <EstimateForm compact cta="Request my free estimate" />
+        </div>
+      </Hero>
+      <section id="financing" className="scroll-mt-20 bg-[#1c201f] py-8 text-white [--focus:white]">
+        <div className="mx-auto flex max-w-[1296px] flex-col items-start gap-5 px-5 md:w-[90%] md:flex-row md:items-center md:justify-between md:px-0">
+          <div>
+            <h2 className="text-3xl font-semibold tracking-tight">Financing for your project</h2>
+            <p className="mt-2 text-[15px]">Financing through Lyon Financial may be available for eligible projects, subject to credit approval.</p>
+          </div>
+          <Financing label="Explore Financing">
+            <p className="mb-4 text-gray-700">
+                  You can request a free estimate without applying for credit. Structure1 is a vendor with Lyon Financial.
+                  If you choose to apply, enter your financial details on Lyon’s website. Approval and terms depend on the lender.
+                </p>
+                <a
+                  className="inline-flex min-h-12 items-center justify-center bg-black px-5 py-3 font-medium text-white hover:underline"
+                  href={'https://www.lyonfinancial.net/apply/?utm_source=dealer&utm_medium=referral&lid=11-23807'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="application-note"
+                >
+                  Apply with Lyon Financial ↗
+                </a>
+                <p id="application-note" className="mt-2 text-small text-gray-700">Opens a credit application in a new tab.</p>
+          </Financing>
+        </div>
+      </section>
+      <div className="mx-auto max-w-[1296px] px-5 pt-8 md:w-[90%] md:px-0">
+        <nav aria-label="Construction services" className="grid gap-x-6 lg:grid-cols-2 [&_details]:border-b" data-divisions="">
+            {divisions.map(d => (
+              <details key={d.label} className="group">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 py-2 font-medium">{d.label}<span aria-hidden className="text-xl group-open:rotate-45">+</span></summary>
+                {d.slugs.map(slug => <Link key={slug} href={`/services/${slug}`} className="flex min-h-11 items-center justify-between pl-4 text-small underline underline-offset-4">{getService(slug)?.name} ↗</Link>)}
+              </details>
+            ))}
+          </nav>
+      </div>
 
       <Section className="py-6 md:py-8">
         <TrustBar />
@@ -46,39 +86,6 @@ export default function HomePage() {
           ))}
         </div>
         <Button href="/services" variant="link" className="mt-6">All construction services</Button>
-      </Section>
-
-      <Section className="mx-auto max-w-3xl">
-          <div id="hero-estimate" tabIndex={-1} className="scroll-mt-20 bg-white p-6 focus:outline-none text-black shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] lg:p-7">
-            <Eyebrow>Free estimate</Eyebrow>
-            <h2 className="mt-2 font-display text-h3">Tell us about the project</h2>
-            <p className="mt-2 text-small text-gray-700">
-              We reply within one business day, then walk the site with you before quoting. Prefer to talk?{' '}
-              <Button href={`tel:${company.phoneRaw}`} variant="link">
-                {company.phone}
-              </Button>
-            </p>
-            <div className="mt-5">
-              <EstimateForm compact cta="Request my estimate" />
-              <details className="mt-6 border-t border-gray-300 pt-3">
-                <summary className="cursor-pointer py-3 font-medium underline underline-offset-4">Explore Financing</summary>
-                <p className="mb-4 text-gray-700">
-                  You can request a free estimate without applying for credit. Structure1 is a vendor with Lyon Financial.
-                  If you choose to apply, enter your financial details on Lyon’s website. Approval and terms depend on the lender.
-                </p>
-                <a
-                  className="inline-flex min-h-12 items-center justify-center bg-black px-5 py-3 font-medium text-white hover:underline"
-                  href={'https://www.lyonfinancial.net/apply/?utm_source=dealer&utm_medium=referral&lid=11-23807'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-describedby="application-note"
-                >
-                  Apply with Lyon Financial ↗
-                </a>
-                <p id="application-note" className="mt-2 text-small text-gray-700">Opens a credit application in a new tab.</p>
-              </details>
-            </div>
-          </div>
       </Section>
 
       <Section id="outdoor-kitchens" tone="offwhite">
