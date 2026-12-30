@@ -92,7 +92,6 @@ export default function ProjectGallery({ ids, title, concepts = false }: { ids: 
             touchX.current = null;
           }}
         >
-          {concepts && <p className="absolute left-4 top-5 text-small text-white">AI design concept</p>}
           <button ref={closeBtn} data-lightbox-control="" type="button" onClick={close} aria-label="Close" className="absolute right-3 top-3 z-10 flex h-12 w-12 items-center justify-center text-white hover:text-white/70">
             <X className="h-6 w-6" />
           </button>

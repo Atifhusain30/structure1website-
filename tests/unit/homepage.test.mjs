@@ -69,13 +69,12 @@ test('home page order: hero, then project proof before services; the long Recent
   assert.match(src, /href=\{company\.googleReviewsUrl\}/, 'customer proof links to the original listing');
 });
 
-test('hero copy uses the approved hierarchy and keeps both actions', () => {
+test('hero copy uses the approved Option 1 hierarchy', () => {
   const src = read('src/components/home/Hero.tsx');
-  assert.match(src, /Residential construction · Dallas–Fort Worth/);
+  assert.match(src, /Dallas–Fort Worth · Residential construction/);
   assert.match(src, /Home additions &amp; outdoor living/);
-  assert.match(src, /divisions.map/);
-  assert.match(src, /See the work/);
-  assert.match(src, /href="#hero-estimate"/);
+  assert.match(src, /data-estimate-hero/);
+  assert.match(src, /\{children\}/);
   assert.match(src, /\bpriority\b/, 'hero photo stays the eager LCP image');
 });
 

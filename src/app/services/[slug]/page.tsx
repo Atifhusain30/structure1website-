@@ -51,7 +51,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       <PageHero crumbs={[{ label: 'Services', href: '/services' }, { label: s.name }]} eyebrow="Services" title={`${s.name} in Dallas–Fort Worth`} lead={s.lead} photo={s.hero} action={s.slug === 'patio-covers' ? { href: '/estimate?offer=patio-cover', label: 'Get a Free Patio Cover Estimate' } : yard ? { href: estimateHref, label: `Request a ${s.name} Estimate` } : undefined} />
       {s.ideas && (
         <Section id="ideas" className="pb-0 md:pb-0">
-          <SectionHeader eyebrow="AI design concepts" title={`${s.name} ideas`} text="These illustrations are for planning, not photos of completed projects. Select an image to enlarge it." />
+          <SectionHeader eyebrow="Design ideas" title={`${s.name} ideas`} text="These illustrations are for planning, not photos of completed projects. Select an image to enlarge it." />
           <div className="mt-6" data-ideas="">
             <ProjectGallery ids={s.ideas} title={`${s.name} design ideas`} concepts />
           </div>

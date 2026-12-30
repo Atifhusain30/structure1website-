@@ -15,7 +15,6 @@ function Tile({ t }: { t: MosaicTile }) {
   const wide = Boolean(t.wide);
   return (
     <Link href={t.href} className={cn('group relative block overflow-hidden bg-charcoal text-white', wide ? 'aspect-[4/3] lg:aspect-auto lg:h-full' : 'aspect-[4/3]')}>
-      {t.photo.startsWith('concept-') && <span className="absolute left-2 top-2 z-10 bg-black/80 px-2 py-1 text-xs text-white">AI design concept</span>}
       <Image
         src={p.src}
         alt={p.alt}

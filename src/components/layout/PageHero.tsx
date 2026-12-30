@@ -21,7 +21,6 @@ export default function PageHero({ crumbs, eyebrow, title, lead, photo, caption,
         <h1 className="mt-4 max-w-3xl font-display text-h1">{title}</h1>
         {lead && <p className="mt-4 max-w-2xl text-lead text-white/80">{lead}</p>}
         {action && <Button href={action.href} tone="dark" className="mt-6">{action.label}</Button>}
-        {photo.startsWith('concept-') && <p className="mt-5 text-xs text-white">AI design concept</p>}
         {caption && <p className="mt-6 text-meta text-white/70">Photo: {caption}</p>}
       </div>
     </section>
